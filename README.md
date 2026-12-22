@@ -46,4 +46,4 @@ Tree positions, node stats and gem text come from the game data. Gems, gear and 
 
 ## Credits
 
-Data from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT, see `THIRD_PARTY.md`). The filter is built on a [FilterBlade](https://www.filterblade.xyz/) export. Game data, passive icons and gem icons belong to Grinding Gear Games. This is an unofficial fan project, not affiliated with or endorsed by them.
+Data from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT, see `THIRD_PARTY.md`). The loot filter is [NeverSink's filter](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2), exported from [FilterBlade](https://www.filterblade.xyz/), with 20 Flame Titan rules added at the top. Game data, passive icons and gem icons belong to Grinding Gear Games. This is an unofficial fan project, not affiliated with or endorsed by them.
