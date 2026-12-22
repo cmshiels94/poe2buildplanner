@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Flame Titan build planner</title>
+<meta name="claude:search" content="A Path of Exile 2 build site and planner for patch 1.0. Browse Flame Titan warrior builds, follow the plan act by act from level 1 to endgame, and click nodes on the full passive skill tree to plan any class. Dark forge look with hot-metal gold paths. Also called a skill tree planner, build guide or theorycrafting tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a1112;--deep:#120b0c;--slab:#2a1a1a;--line:#4a2e2b;--ink:#f6ebdf;--dim:#c9b0a2;--hot:#e8472b;--gold:#ffd07a;--S:#ff6b5e;--D:#63d17a;--I:#6fb0ff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(36px,5vw,52px)}h2{font-size:31px}h3{font-size:23px}
+p{margin:0;max-width:68ch}a{color:var(--gold)}ul,ol{margin:0;padding:0;list-style:none}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button,select,.btn{min-height:44px;padding:8px 14px;background:var(--slab);border:1px solid var(--line);border-radius:4px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],.btn.hot,button.hot{background:var(--hot);border-color:var(--hot);color:#1a0705;font-weight:700}
+input[type=search],input[type=text],input[type=number]{min-height:44px;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:8px 12px;width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:0 auto;display:grid;gap:18px}
+nav{position:sticky;top:0;z-index:20;background:var(--deep);display:flex;align-items:center;gap:4px;padding:6px max(4vw,16px);border-bottom:3px solid var(--hot)}
+nav b{font:700 25px "Grenze Gotisch",Georgia,serif;margin-right:auto;white-space:nowrap}nav a{padding:10px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:4px;white-space:nowrap}nav a[aria-current=page]{background:var(--hot);color:#1a0705}
+section[hidden],[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{color:var(--dim)}.small{font-size:15px}
+/* builds */
+.hero{background:linear-gradient(100deg,#6b1a10,#a92c14 55%,#e8472b)}.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:32px}
+.hero canvas{width:100%;height:auto;aspect-ratio:3/2;background:var(--deep);border-radius:6px;box-shadow:0 10px 0 #3a0d07}
+.hero p{font-size:19px}.hero .btn{background:var(--deep);border-color:var(--deep)}.hero .btn.hot{background:var(--gold);border-color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--slab);border-radius:6px;padding:18px;display:grid;gap:12px;align-content:space-between}.card .gem{width:44px;height:44px}.card p{font-size:16px}
+.classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px 26px}.classes button{width:100%;justify-content:flex-start;margin-top:6px}
+/* stages */
+.stages{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}.stages button{flex:1 0 104px;flex-direction:column;gap:0;align-items:flex-start;line-height:1.2}.stages small{font-weight:500;font-size:14px}
+.walk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+.now{background:var(--deep);padding:14px 16px;border-radius:6px;display:grid;gap:4px;min-height:92px}
+.now b{font-size:19px}
+/* tree */
+#tree{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--deep);border-radius:6px;overflow:hidden}
+.bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center;background:var(--slab)}.bar .find{flex:1 1 190px;position:relative}.bar .find output{position:absolute;right:12px;top:10px;color:var(--dim);font-size:15px;pointer-events:none}
+.stage{position:relative;height:min(72vh,720px)}.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;display:block}
+[data-view=planner] .stage{height:calc(100vh - 210px);min-height:420px}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--dim)}
+.side{padding:14px;overflow-y:auto;display:grid;gap:14px;align-content:start;max-height:min(72vh,720px)}[data-view=planner] .side{max-height:calc(100vh - 210px);min-height:420px}
+.side li{font-size:15.5px;line-height:1.35;padding:4px 0;border-bottom:1px solid #33201f}
+.pts{display:flex;gap:18px}.pts div{font-size:15px;color:var(--dim)}.pts b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.pts .over{color:var(--hot)}
+.att{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.att button{padding:4px;flex-direction:column;gap:0;line-height:1.15}.att b{font-size:20px}
+.S{color:var(--S)}.D{color:var(--D)}.I{color:var(--I)}
+#tip{position:fixed;z-index:40;max-width:310px;background:#0b0606f5;border:1px solid var(--gold);border-radius:4px;padding:10px 13px;pointer-events:none;font-size:16px;line-height:1.35}#tip b{font:700 21px "Grenze Gotisch",serif;color:var(--gold);display:block}#tip i{color:var(--dim);font-style:normal;font-size:15px;display:block}
+#pick{position:absolute;left:8px;right:8px;bottom:8px;background:#0b0606f5;border:1px solid var(--gold);border-radius:6px;padding:12px;display:grid;gap:8px;max-width:420px;max-height:80%;overflow:auto}#pick b{font-size:19px;color:var(--gold)}
+/* guide */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px}.two>div{display:grid;gap:14px;align-content:start}
+.gem{width:52px;height:52px;border-radius:50%;flex:none;background-size:auto 100%;border:2px solid #8d6a4a}
+.sk{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.sk>div:last-child{flex:1}.sk b{font-size:19px}
+.sup{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}.sup button{all:unset;cursor:pointer;font-size:16px;padding:5px 0;border-bottom:1px dotted var(--dim)}.sup button:focus-visible{outline:3px solid var(--gold)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:2px;transform:rotate(45deg);margin-right:8px;background:#ddd}.dot.r{background:var(--S)}.dot.g{background:var(--D)}.dot.b{background:var(--I)}
+.desc{background:var(--deep);padding:8px 12px;margin-top:8px;font-size:16px;border-radius:4px}
+.steps li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.steps li>button{min-height:44px;padding:4px;align-self:start}.steps b{font-size:18px}
+.rot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:3px;counter-reset:r}.rot li{background:var(--slab);padding:14px;border-top:5px solid var(--hot)}.rot li:nth-last-child(1){background:var(--hot);color:#1a0705}.rot b{display:block;font-size:19px;line-height:1.15}
+.chk label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--hot);margin:2px 0}.chk input:checked+span{color:var(--dim);text-decoration:line-through}
+dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0;margin:0}dt,dd{padding:9px 0;margin:0;border-bottom:1px solid var(--line)}dt{font-weight:700}
+.warn{border-top:5px solid var(--gold);background:var(--slab);padding:14px 16px}
+.asc{display:grid;gap:6px}.asc li{padding:10px 0;border-bottom:1px solid var(--line)}
+footer{background:var(--deep)}
+@media(max-width:900px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}#tree{grid-template-columns:minmax(0,1fr)}.side,[data-view=planner] .side{max-height:none;min-height:0}.stage,[data-view=planner] .stage{height:62vh;min-height:360px}}
+@media(max-width:520px){nav b{display:none}nav{justify-content:space-between}dl{grid-template-columns:92px minmax(0,1fr)}.steps li{grid-template-columns:58px minmax(0,1fr)}}
+</style></head><body data-view="builds">
+<nav><b>Flame Titan</b><a href="#builds">Builds</a><a href="#flame-titan">Act by act</a><a href="#planner">Planner</a></nav>
+
+<section id="v-builds">
+<div class="band hero"><div class="in"><div style="display:grid;gap:18px"><h1>Stun it, shout, drop the hammer</h1><p>The Flame Titan from level 1 to endgame. Every slam stacks up a Heavy Stun, and every fire bonus lands while the boss can't move. Armour that also works against elements keeps you standing.</p><div class="row"><a class="btn hot" href="#flame-titan">Follow it act by act</a><a class="btn" href="#planner">Plan your own</a></div></div><canvas id="mini" width="1080" height="720" role="img" aria-label="The Flame Titan's passive route glowing across the warrior side of the tree"></canvas></div></div>
+<div class="band"><div class="in"><h2>Builds</h2><div class="row"><div style="flex:1 1 220px"><input id="bq" type="search" placeholder="Search builds" aria-label="Search builds"></div><span id="bf" class="row"></span></div><div id="cards" class="cards"></div><p id="nob" class="dim" hidden>No build matches. Clear the search or save one from the planner.</p></div></div>
+<div class="band" style="background:var(--deep)"><div class="in"><h2>Start a tree for any class</h2><div id="classes" class="classes"></div></div></div>
+</section>
+
+<section id="v-flame-titan" hidden>
+<div class="band"><div class="in"><h1>Flame Titan, act by act</h1><div class="row"><span id="vars" class="row"></span></div><p id="vnote" class="dim"></p>
+<div id="stages" class="stages" role="group" aria-label="Stage"></div>
+<div class="walk"><button id="prev" aria-label="Previous point">Back</button><input id="pt" type="range" min="0" max="123" aria-label="Passive points spent"><button id="next" class="hot">Next point</button></div>
+<div class="now" id="now" aria-live="polite"></div><div id="slotG"></div></div></div>
+<div class="band" style="background:var(--deep)"><div class="in" id="guide"></div></div>
+</section>
+
+<section id="v-planner" hidden><div class="band" style="padding-top:14px"><div class="in" style="max-width:none;gap:10px"><h1 style="font-size:32px">Planner</h1><div class="row"><select id="cls" aria-label="Class"></select><select id="asc" aria-label="Ascendancy"></select><div style="flex:1 1 180px"><input id="bn" type="text" placeholder="Name this build" aria-label="Build name" maxlength="60"></div><button id="save" class="hot">Save</button><button id="copy">Copy code</button><button id="load1">Load code</button></div>
+<div class="row" id="codebox" hidden><div style="flex:1 1 260px"><input id="code" type="text" aria-label="Build code" placeholder="Paste a build code"></div><button id="codego">Load</button></div><p id="msg" class="small dim" role="status"></p><div id="slotP"></div></div></div></section>
+
+<div id="tree"><div class="bar"><div class="find"><input id="q" type="search" placeholder="Find a passive or a stat" aria-label="Find a passive or a stat"><output id="qn"></output></div><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fit">Fit route</button><button id="fa">Ascendancy</button></div>
+<div class="stage"><canvas id="cv" tabindex="0" aria-label="Passive skill tree. Drag to move, scroll or pinch to zoom, click a node to take it."></canvas><div id="load">Loading the passive tree</div><div id="pick" hidden></div></div>
+<aside class="side"><div class="pts" id="pts"></div><label class="small dim">Character level <input id="lvl" type="number" min="1" max="100"></label><div><span class="small dim">New attribute nodes give</span><div class="att" id="att"></div></div><p id="edited" class="small" hidden></p><h3>Your totals</h3><ul id="sum"></ul></aside></div>
+<div id="tip" hidden></div>
+
+<footer class="band"><div class="in small dim"><p>Tree, node stats and gem text: patch 1.0 data from the Path of Building Community export, checked 22 December 2026. Passive and gem artwork belongs to Grinding Gear Games. This is a personal fan page.</p><p>Gem setups, notables and gear follow current 1.0 guides: <a href="https://rankedboost.com/path-of-exile-2/builds/sunder-titan/">RankedBoost Sunder Titan</a>, <a href="https://raiddex.com/en/path-of-exile-2/builds/slam-titan">RaidDex Slam Titan</a>, <a href="https://mobalytics.gg/poe-2/builds/slam-warrior-leveling-build">Mobalytics slam leveling</a>, <a href="https://allthings.how/path-of-exile-2-permanent-quest-bonuses/">AllThings.How quest bonuses</a>, <a href="https://timesaver.gg/tools/poe-2/ascendancy/points">Timesaver ascendancy points</a>. The node order, and the fire and stun notables added to it, are this page's own route and have not been damage-tested in game.</p><p>The points budget is one per level plus 24 from quests, four in each act, as Path of Building counts them. Weapon-set points are treated as one shared tree because both sets hold the same mace. For other classes, special choice nodes inside ascendancies are shown but their limits aren't enforced.</p></div></footer>
+
+<script>
+{const PLAN=/*PLAN*/;
+const STAGES=[
+{id:'act1',n:'Act 1',l:'1 to 16',lv:16,cap:19,as:0,goal:'Learn the loop: slam until the enemy is primed, then finish with Boneshatter. Your armour starts here too.',
+ sk:[['Rolling Slam','Main attack. Both hits build stun.',['Fist of War I','Fire Attunement']],['Boneshatter','Use it when the stun marker shows.',['Impact Shockwave','Efficiency I']],['Infernal Cry','From level 6. Shout before a big hit.',['Infernal Empowerment']],['Perfect Strike','From level 14. Release on the flash.',['Window of Opportunity I']],['Herald of Ash','From level 10, once Freythorn gives you 30 Spirit.',[]],['Mace Strike','Free swing for when mana runs out.',['Rage I']]],
+ rot:[['Rolling Slam','build the stun bar'],['Infernal Cry','as the bar fills'],['Boneshatter','forces the Heavy Stun'],['Perfect Strike','release on the flash']],
+ gear:[['Mace','The highest physical damage two-hander you can wear. Look again every 5 to 7 levels.'],['Armour','Pure armour pieces. Sturdy Metal raises the body armour by 80%.'],['Rings','Ruby and Sapphire for fire and cold resistance.'],['Charm','Thawing Charm for Count Geonor, whose freeze can kill you.']],
+ q:['Clearfell: kill Beira for +10% Cold Resistance','Hunting Grounds: kill the Crowbell for 2 passive points','Ogham Farmlands: return the lute to Una for 2 passive points','Freythorn: kill the King in the Mists for +30 Spirit','Ogham Manor: kill Candlemass for +20 maximum Life']},
+{id:'act2',n:'Act 2',l:'16 to 33',lv:33,cap:40,as:2,goal:'Take Titan, pick up your first permanent fire damage with Burning Strikes, and double down on two-handed damage.',
+ sk:[['Earthquake','Drop it under packs and bosses, then slam on top.',['Unstable Ground','Aftershock I']],['Rolling Slam','Still your stun builder.',['Fist of War I','Fire Attunement']],['Perfect Strike','Boss hit during the stun.',['Window of Opportunity I','Fire Attunement']],['Boneshatter','Primed enemies.',['Impact Shockwave','Efficiency I']],['Leap Slam','From level 22. Gets you in and out.',['Crater','Efficiency I']],['Infernal Cry','Before every boss hit.',['Infernal Empowerment','Tireless']],['Herald of Ash','Always on, 30 Spirit.',[]],['Mace Strike','Free, and it builds Rage.',['Rage I','Rapid Attacks I']]],
+ rot:[['Earthquake','under the boss'],['Rolling Slam','until Heavy Stunned'],['Infernal Cry','the moment it drops'],['Perfect Strike','release on the flash']],
+ gear:[['Mace','Leaden Greathammer from level 33 (60 Strength) is the next big jump. Put Iron Runes in the sockets.'],['Body armour','Highest Armour number, then Life.'],['Rings','Ruby and Topaz for fire and lightning resistance.'],['Belt','Plate Belt with Life.']],
+ q:['Trial of the Sekhemas: finish floor 1 and choose Titan (2 ascendancy points)','Keth: kill Kabala for 2 passive points','Deshar: take the Final Letter to Shambrin for 2 passive points','Spires of Deshar: touch the Sisters of Garukhan shrine for +10% Lightning Resistance','Valley of the Titans: place both relics for a charm slot, and pick Kabala for 30% more charm charges']},
+{id:'act3',n:'Act 3',l:'33 to 46',lv:46,cap:57,as:4,goal:'The boss-melting core. Overheating Blow adds 25% of physical damage as fire against Heavy Stunned enemies, and Prism Guard makes your armour work against elements.',
+ sk:[['Sunder','From level 31. Replaces Earthquake and Rolling Slam for clearing.',['Aftershock I','Efficiency I']],['Forge Hammer','From level 31. Throw it, then shout beside it to burst fire fissures.',['Fire Attunement','Elemental Armament I']],['Infernal Cry','Shatters the hammer and empowers your next hits.',['Raging Cry','Efficiency I']],['Stampede','From level 41. Charge into packs. Replaces Leap Slam.',['Aftershock I','Magnified Area I']],['Perfect Strike','Keep it as the stun-window hit until Hammer of the Gods.',['Window of Opportunity I','Fire Attunement']],['Herald of Ash','30 Spirit.',[]],['Overwhelming Presence','30 Spirit after Azak Bog. Makes enemies easier to stun and ignite.',[]]],
+ rot:[['Forge Hammer','at the boss\u2019s feet'],['Infernal Cry','beside the hammer'],['Sunder','until Heavy Stunned'],['Perfect Strike','release on the flash']],
+ gear:[['Mace','Replace Leaden Greathammer around level 45, when stronger bases open up.'],['Resistances','Aim for 50% or more in fire, cold and lightning. Use resistance runes to fill gaps.'],['Rings','Life leech or mana leech with flat physical damage.'],['Charms','Thawing and Stone.']],
+ q:['Trial of Chaos: finish the run (ascendancy points 3 and 4)','Jungle Ruins: kill Mighty Silverfist for 2 passive points','Jiquani\u2019s Machinarium: kill Blackjaw for +10% Fire Resistance','Azak Bog: kill Ignagduk for +30 Spirit','Aggorat: use the Sacrificial Heart for 2 passive points','Venom Crypts: pick the Stone draught, 25% increased Stun Threshold (check before you drink, it may be permanent)']},
+{id:'act4',n:'Act 4',l:'46 to 54',lv:54,cap:69,as:4,goal:'Every stun now pays you twice: Skullcrusher adds 20% more damage, and Flip the Script heals half your life.',
+ sk:[['Sunder','Main skill.',['Aftershock II','Rapid Attacks II','Heavy Swing']],['Forge Hammer','Your fire burst.',['Elemental Armament II','Fire Attunement','Fist of War II']],['Infernal Cry','Beside the hammer.',['Raging Cry','Efficiency II']],['Hammer of the Gods','From level 52. Needs full Glory from Heavy Stuns.',['Fist of War II','Heavy Swing']],['Stampede','Packs and movement.',['Aftershock II','Efficiency II']],['Herald of Ash','30 Spirit.',[]],['Overwhelming Presence','30 Spirit.',[]]],
+ rot:[['Forge Hammer','at the boss\u2019s feet'],['Infernal Cry','beside the hammer'],['Sunder','until Heavy Stunned'],['Hammer of the Gods','the second it is stunned']],
+ gear:[['Mace','Physical damage first, then + to melee skill levels.'],['Resistances','Push all three towards 75%.'],['Jewellery','Life, resistances, and flat physical damage on rings and gloves.'],['Attributes','If a gem or mace shows red, fix it on the amulet or belt before spending passives.']],
+ q:['Dark Mists: read the Mist-shrouded Tome for 2 passive points','Trial of the Ancestors: free Matiki for 2 passive points','Halls of the Dead: take +5% resistance at each of the three tests','Whakapanu Island: give the shark fin to Kaimana and pick Rakiata\u2019s Lesson, so 15% of Armour also applies to Elemental Damage','Solitary Confinement: pick 30% increased Life Recovery from Flasks','Eye of Hinekora: 5% increased maximum Mana']},
+{id:'act5',n:'Act 5',l:'54 to 61',lv:61,cap:80,as:4,goal:'Turn the armour up. Unbending, Polished Iron and Made to Last make you hard to stun and give some of each physical hit back as life.',
+ sk:[['Sunder','Main skill.',['Aftershock II','Rapid Attacks II','Heavy Swing','Efficiency II']],['Forge Hammer','Your fire burst.',['Elemental Armament II','Fire Attunement','Fist of War II']],['Infernal Cry','Beside the hammer.',['Raging Cry','Efficiency II']],['Hammer of the Gods','During the stun.',['Fist of War II','Heavy Swing']],['Stampede','Packs and movement.',['Aftershock II','Efficiency II']],['Herald of Ash','30 Spirit.',[]],['Overwhelming Presence','30 Spirit.',[]],['Time of Need','30 Spirit after the Blighted Crypt. Heals you and clears curses and ailments. It needs Intelligence from gear.',[]]],
+ rot:[['Forge Hammer','at the boss\u2019s feet'],['Infernal Cry','beside the hammer'],['Sunder','until Heavy Stunned'],['Hammer of the Gods','the second it is stunned']],
+ gear:[['Mace','Giant Maul or anything with more physical damage.'],['Body armour','Glorious Plate or better, with Life.'],['Amulet','About 20 Intelligence here lets you run Time of Need.'],['Resistances','75% fire, cold and lightning before you leave the act.']],
+ q:['The Cisterns: Mysterious Vial for 5% increased maximum Life','Blighted Crypt: destroy the Heart of the Blight for +40 Spirit','Dear Veronica: beat Thrax for 2 passive points','Den of Pleasure: finish Pleasure and Pain for 2 passive points']},
+{id:'act6',n:'Act 6',l:'61 to 65',lv:65,cap:88,as:4,goal:'Lucky hits. Perfect Opportunity rolls your damage twice against a Heavy Stunned enemy and keeps the better roll.',
+ sk:[['Sunder','Main skill.',['Aftershock II','Rapid Attacks II','Heavy Swing','Efficiency II']],['Forge Hammer','Your fire burst.',['Elemental Armament II','Fire Attunement','Fist of War II']],['Infernal Cry','Beside the hammer.',['Raging Cry','Efficiency II']],['Hammer of the Gods','During the stun.',['Fist of War II','Heavy Swing']],['Stampede','Packs and movement.',['Aftershock II','Efficiency II']],['Herald of Ash','30 Spirit.',[]],['Overwhelming Presence','30 Spirit.',[]],['Time of Need','30 Spirit.',[]]],
+ rot:[['Forge Hammer','at the boss\u2019s feet'],['Infernal Cry','beside the hammer'],['Sunder','until Heavy Stunned'],['Hammer of the Gods','the second it is stunned']],
+ gear:[['Everything','Don\u2019t craft hard yet. Item bases improve again once you reach maps.'],['Resistances','Stay at 75%.'],['Charms','Thawing, Staunching and Silver.']],
+ q:['Beat the Beast, then speak to Doryani in the Ziggurat Refuge for the Book of Specialisation (2 passive points)','Near the Ruins of Kingsmarch: Vorana\u2019s, Uhtred\u2019s and Medved\u2019s boons for resistances, Spirit and Life']},
+{id:'maps',n:'Early maps',l:'65 to 80',lv:80,cap:103,as:6,goal:'Aftershocks and stun width. More of your slams hit twice, and more of the screen gets stunned.',
+ sk:[['Sunder','Rage III arrives here. It speeds Sunder up while your Rage is building.',['Aftershock II','Rapid Attacks II','Heft','Heavy Swing','Rage III']],['Forge Hammer','Fire burst with penetration.',['Elemental Armament II','Fire Attunement','Fist of War III','Elemental Penetration']],['Infernal Cry','Beside the hammer.',['Tireless','Raging Cry','Cooldown Recovery II']],['Hammer of the Gods','During the stun.',['Fist of War II','Concentrated Area','Heavy Swing']],['Stampede','Packs and movement.',['Aftershock II','Magnified Area II']],['Herald of Ash','30 Spirit.',['Magnified Area II']],['Overwhelming Presence','30 Spirit.',[]],['Time of Need','30 Spirit.',[]]],
+ rot:[['Forge Hammer','at the boss\u2019s feet'],['Infernal Cry','beside the hammer'],['Sunder','until Heavy Stunned'],['Infernal Cry','again, once it is stunned'],['Hammer of the Gods','with full Glory']],
+ gear:[['Mace','Massive Greathammer at level 77 (163 Strength, 109 to 147 physical). Your filter highlights it.'],['Body armour','Warlord Cuirass with high Armour and Life.'],['Rings and gloves','Life leech. You need it if mana gets tight and you try Blood Magic.'],['Amulet','Solar Amulet with Life, Strength and Intelligence. The tree leaves you short of the mace\u2019s 163 Strength at level 77, so find the rest here or on the belt. Honed Blade is the anoint the guides pick.'],['Jewels','Rare Ruby jewels, if you route to a socket.']],
+ q:['Sekhemas with a level 60+ Djinn Barya, 3 floors, or a 10-trial Chaos run (ascendancy points 5 and 6)','Fire, cold and lightning resistance at 75%','Start collecting chaos resistance on the helmet and a ring']},
+{id:'endgame',n:'Endgame',l:'80 to 92',lv:92,cap:115,as:8,goal:'The finished build. Hulking Form makes small passives 50% stronger, Guided Hand boosts the hit after each boss stun, and Burn Away cuts through fire resistance.',
+ sk:null,rot:null,
+ gear:[['Mace','Massive Greathammer with 100% or more increased physical damage, flat physical, and + to melee skills.'],['Helmet','Paragon Greathelm with Life and chaos resistance.'],['Gloves','Vaal Mitts with flat physical damage and life leech.'],['Boots','Vaal Greaves with 30% movement speed.'],['Belt','Plate Belt with Life and Strength.'],['Amulet','Solar Amulet with + to melee skills.'],['Sockets','Iron Runes in the mace, Body Runes or resistances in armour.']],
+ q:['Sekhemas with a level 75+ Djinn Barya, all 4 floors and Zarokh, or beat the Trialmaster with all three Fates (ascendancy points 7 and 8)','Perfect Jeweller\u2019s Orb for the fifth support on Sunder','Aim for 150% or more increased physical damage on the mace']},
+{id:'max',n:'Level 100',l:'92 to 100',lv:100,cap:123,as:8,goal:'The last eight points go into Giants Bellow and Bolstering Yell, so every hit after Infernal Cry lands harder.',sk:null,rot:null,gear:null,q:['Spend each point in the numbered order']}];
+STAGES.forEach((s,i)=>{for(const k of['sk','rot','gear'])s[k]??=STAGES[i-1][k]});
+const ASC={35453:'',42275:'',38014:'',3762:'',19424:'',60634:'',27418:'',30115:'',13715:'',59372:'',29323:'',24807:''};
+const SECOND={balanced:['Ancestral Empowerment',[38014,3762],'Every second slam is Ancestrally Boosted.'],boss:['Crushing Impacts',[13715,59372],'25% more damage against Heavy Stunned enemies, and every hit is a Crushing Blow.'],tank:['Stone Skin',[29323,24807],'50% more Armour from your body armour.']};
+const VARS={balanced:['Flame Titan','All-round. The version to follow first.'],boss:['Flame Titan boss melter','Trades wide slams for the biggest stun-window damage.'],tank:['Flame Titan iron wall','Trades slam damage for far more armour.']};
+const ascOrder=v=>[['Earthbreaker',[35453,42275],'35% chance for your slams to cause an Aftershock.'],SECOND[v],['Colossal Capacity',[19424,60634],'20 more inventory slots. It is the door to Hulking Form.'],['Hulking Form',[27418,30115],'Small passives are 50% stronger.']];
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LS={get(k){try{return JSON.parse(localStorage.getItem('ft-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('ft-'+k,JSON.stringify(v))}catch{}}};
+let N=null,CL=[],EDGE=[],ADJ=new Map,atlas=null,atlasDim=null,view='builds',stage=1,variant='balanced',point=25;
+let attr='S',edited=false,saved=LS.get('saved')||{},ticks=LS.get('ticks')||{},store=null;
+const ACT=[[1,0],[16,4],[33,8],[46,12],[54,16],[61,20],[65,24]];
+const quest=l=>{let q=0;for(const[a,b]of ACT)if(l>=a)q=b;return q};
+const budget=l=>l-1+quest(l);
+const levelFor=p=>{for(let l=1;l<=100;l++)if(budget(l)>=p)return l;return 100};
+const blank=(c='Warrior',a='Titan',lvl=100)=>({cls:c,asc:a,lvl,name:'',al:new Map});
+const enc=b=>['FT1',b.cls,b.asc||'-',b.lvl,[...b.al].map(([i,a])=>i.toString(36)+(a||'')).join('.')].join('~');
+const dec=t=>{const p=String(t).trim().split('~');if(p[0]!=='FT1'||p.length<5)return null;const c=CL.find(c=>c.name===p[1]);if(!c)return null;const b=blank(c.name,c.asc.some(a=>a[0]===p[2])?p[2]:c.asc[0][0],Math.min(100,Math.max(1,+p[3]||100)));for(const s of p[4].split('.')){const m=/^([0-9a-z]+)([SDI]?)$/.exec(s);const id=m&&parseInt(m[1],36);if(id&&N.has(id))b.al.set(id,N.get(id).t==='a'?m[2]||'S':'')}prune(b);return b};
+let G=blank(),P=blank(),B=G,hist={G:[[],[]],P:[[],[]]};const H=()=>hist[B===G?'G':'P'];
+
+/* tree logic */
+const cls=b=>CL.find(c=>c.name===b.cls),ascStart=b=>cls(b).asc.find(a=>a[0]===b.asc)?.[1];
+const has=(b,i)=>b.al.has(i)||i===cls(b).start||i===ascStart(b);
+const face=(n,b=B)=>n.o?.[b.cls]?{n:n.o[b.cls][0],s:n.o[b.cls][1],i:n.o[b.cls][2]}:n;
+const open=(n,b)=>!n.u||(n.ua?b.asc===n.ua&&n.u.every(i=>b.al.has(i)):n.u.every(i=>b.al.has(i)));
+const shown=(n,b=B)=>n.a?n.a===b.asc:!(n.ua&&!open(n,b));
+const can=(n,b)=>n.t!=='c'&&n.t!=='as'&&shown(n,b)&&open(n,b);
+function path(b,id){const t=N.get(id);if(!can(t,b)||b.al.has(id))return null;const prev=new Map([[id,0]]),q=[id];for(let h=0;h<q.length;h++){const c=q[h];if(c!==id&&has(b,c)){const r=[];let x=prev.get(c);while(x){r.push(x);x=prev.get(x)}return r}for(const x of ADJ.get(c)||[])if(!prev.has(x)){const n=N.get(x);if((n.a||'')!==(t.a||''))continue;if(has(b,x)||can(n,b)){prev.set(x,c);q.push(x)}}}return null}
+function prune(b){for(let again=true;again;){again=false;const s=new Set([cls(b).start,ascStart(b)]),q=[...s];for(let h=0;h<q.length;h++)for(const x of ADJ.get(q[h])||[])if(!s.has(x)&&b.al.has(x)&&can(N.get(x),b)){s.add(x);q.push(x)}for(const i of b.al.keys())if(!s.has(i)){b.al.delete(i);again=true}}}
+const cost=b=>{let p=0,a=0;for(const i of b.al.keys()){const n=N.get(i);if(n.f)continue;n.a?a++:p++}return[p,a]};
+const push=()=>{const h=H();h[0].push(enc(B));if(h[0].length>200)h[0].shift();h[1]=[]};
+function toggle(id,at){const n=N.get(id);if(n.t==='c'||n.t==='as')return;if(B.al.has(id)){push();if(at){B.al.set(id,at)}else{B.al.delete(id);prune(B)}}else{const p=path(B,id);if(!p)return;push();for(const x of p)B.al.set(x,N.get(x).t==='a'?attr:'')}changed()}
+function restore(t){const b=dec(t);if(!b)return;b.name=B.name;Object.assign(B,b);changed()}
+function changed(){if(B===G)edited=true;else LS.set('draft',{c:enc(P),n:P.name});ui()}
+
+/* totals */
+function totals(b){const m=new Map,hulk=b.al.has(30115),C=cls(b),A={S:C.str,D:C.dex,I:C.int};const w={Strength:'S',Dexterity:'D',Intelligence:'I'};
+for(const[i,a]of b.al){const n=N.get(i);if(n.t==='a'){A[a||'S']+=5;continue}const k=hulk&&n.t==='s'&&!n.a?1.5:1;for(const s of face(n,b).s){const q=/^\+(\d+) to (Strength|Dexterity|Intelligence)( and (Strength|Dexterity|Intelligence))?$/.exec(s);if(q){A[w[q[2]]]+=q[1]*k;if(q[4])A[w[q[4]]]+=q[1]*k;continue}const u=/^\+(\d+) to all Attributes$/.exec(s);if(u){for(const x in A)A[x]+=u[1]*k;continue}const v=/[\d.]+/.exec(s),key=v?s.replace(v[0],'#'):s;const e=m.get(key)||{v:0,c:0};if(v)e.v+=v[0]*k;e.c++;m.set(key,e)}}
+const sp=m.get('#% increased Strength');if(sp)A.S*=1+sp.v/100;for(const x in A)A[x]=Math.floor(A[x]);
+return{A,rows:[...m].map(([k,e])=>[k.replace('#',+e.v.toFixed(1)),e.c]).sort((a,b)=>b[1]-a[1])}}
+
+/* drawing */
+const cv=$('cv'),cx=cv.getContext('2d');let cam={x:-7000,y:3500,z:.06},W=0,Hh=0,dpr=1,dirty=false,hover=0,hpath=null,match=null,order=new Map,sel=0;
+const R={s:33,a:33,n:52,k:74,j:52,c:120,as:40},ACOL={S:'#ff6b5e',D:'#63d17a',I:'#6fb0ff'};
+const draw=()=>{if(!dirty){dirty=true;requestAnimationFrame(()=>{dirty=false;paint(cx,W,Hh,cam,dpr,B,false)})}};
+function paint(c,w,h,cam,dpr,b,mini){if(!N)return;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#120b0c';c.fillRect(0,0,w,h);const z=cam.z;c.setTransform(dpr*z,0,0,dpr*z,dpr*(w/2-cam.x*z),dpr*(h/2-cam.y*z));
+const x0=cam.x-w/2/z-200,x1=cam.x+w/2/z+200,y0=cam.y-h/2/z-200,y1=cam.y+h/2/z+200,vis=n=>n.x>x0&&n.x<x1&&n.y>y0&&n.y<y1;
+if(b.asc){c.fillStyle='#24130f';c.beginPath();c.arc(0,0,1440,0,7);c.fill()}
+const hp=!mini&&hpath?new Set(hpath):null;c.lineCap='round';
+const seg=(e,A,Z)=>{c.moveTo(A.x,A.y);if(e.length>4){const a=Math.atan2(A.y-e[3],A.x-e[2]),q=Math.atan2(Z.y-e[3],Z.x-e[2]);let d=q-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;c.arc(e[2],e[3],e[4],a,q,d<0)}else c.lineTo(Z.x,Z.y)};
+for(let pass=0;pass<3;pass++){c.beginPath();for(const e of EDGE){if(e[2]===null)continue;const A=N.get(e[0]),Z=N.get(e[1]);if(!(vis(A)||vis(Z))||!shown(A,b)||!shown(Z,b))continue;if(A.t==='c'&&A.id!==cls(b).start||Z.t==='c'&&Z.id!==cls(b).start)continue;const on=has(b,A.id)&&has(b,Z.id),hv=hp&&(hp.has(A.id)||has(b,A.id))&&(hp.has(Z.id)||has(b,Z.id))&&!on;if((on?2:hv?1:0)===pass)seg(e,A,Z)}
+c.strokeStyle=['#5b3f3a','#f6ebdf','#ffd07a'][pass];c.lineWidth=[Math.max(7,.9/z),Math.max(12,2/z),Math.max(15,2.6/z)][pass];c.stroke()}
+const big=z>.075&&atlas&&!mini;
+for(const n of N.values()){if(!vis(n)||!shown(n,b))continue;const on=has(b,n.id),r=R[n.t]||33;
+if(n.t==='c'){if(n.id!==cls(b).start)continue;c.fillStyle='#e8472b';c.beginPath();c.arc(n.x,n.y,Math.max(r,7/z),0,7);c.fill();continue}
+const fade=match&&!mini&&!match.has(n.id);c.globalAlpha=fade?.22:1;
+const col=n.t==='a'?(on?ACOL[b.al.get(n.id)||'S']:'#b79e90'):on?'#ffd07a':n.t==='k'?'#c98a5a':'#80604f';
+if(big&&n.i>=0||big&&n.o){const f=face(n,b),i=f.i;const at=on?atlas:atlasDim;if(n.t==='a'&&on){c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,r,0,7);c.fill()}else if(i>=0)c.drawImage(at,i%30*48,(i/30|0)*48,48,48,n.x-r,n.y-r,2*r,2*r);c.lineWidth=n.t==='s'||n.t==='a'?6:10;c.strokeStyle=col;c.beginPath();c.arc(n.x,n.y,r,0,7);c.stroke()}
+else{const m=n.t==='s'||n.t==='a'?(on?3:1.3):(on?5:2.6);c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,Math.max(r*.8,m/z),0,7);c.fill()}
+if(!mini&&(match&&match.has(n.id)||n.id===sel||hover===n.id)){c.lineWidth=Math.max(12,2.5/z);c.strokeStyle='#fff';c.beginPath();c.arc(n.x,n.y,Math.max(r+18,8/z),0,7);c.stroke()}
+c.globalAlpha=1}
+if(!mini){c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+if(b===G&&!edited&&z>.09)for(const[i,k]of order){const n=N.get(i);if(!vis(n))continue;const r=R[n.t];c.font='800 '+Math.min(46,Math.max(30,12/z))+'px "Alegreya Sans",sans-serif';c.lineWidth=12;c.strokeStyle='#120b0c';c.fillStyle=has(b,i)?'#fff':'#ffd07a';c.strokeText(k,n.x+r*.85,n.y-r*.95);c.fillText(k,n.x+r*.85,n.y-r*.95)}
+if(z>.085)for(const n of N.values()){if(n.t!=='n'&&n.t!=='k'||!vis(n)||!shown(n,b))continue;const on=has(b,n.id);if(!on&&z<.17)continue;c.font=`700 ${Math.max(34,13/z)}px "Alegreya Sans",sans-serif`;c.lineWidth=12;c.strokeStyle='#120b0c';c.fillStyle=on?'#ffd07a':'#c9b0a2';const y=n.y+R[n.t]+Math.max(26,11/z);c.strokeText(face(n,b).n,n.x,y);c.fillText(face(n,b).n,n.x,y)}}
+if(!mini&&b===G&&!edited&&point<123){const n=N.get(PLAN.plan[point][0]);c.setLineDash([30,20]);c.lineWidth=Math.max(12,3/z);c.strokeStyle='#e8472b';c.beginPath();c.arc(n.x,n.y,Math.max(R[n.t]+30,12/z),0,7);c.stroke();c.setLineDash([])}}
+function size(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;Hh=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=Hh*dpr;draw()}
+const sizer=new ResizeObserver(size);sizer.observe(cv);
+function frame(ids,w,h){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const i of ids){const n=N.get(i);a=Math.min(a,n.x);b=Math.max(b,n.x);c=Math.min(c,n.y);d=Math.max(d,n.y)}return{x:(a+b)/2,y:(c+d)/2,z:Math.min(.32,Math.max(.012,Math.min(w/(b-a+1300),h/(d-c+1300))))}}
+function fit(ids){if(!N||!W)return;const l=ids||[cls(B).start,...[...B.al.keys()].filter(i=>!N.get(i).a)];cam=l.length>1?frame(l,W,Hh):{x:N.get(l[0]).x*2,y:N.get(l[0]).y*2,z:.07};draw()}
+function zoom(k,mx=W/2,my=Hh/2){const z=Math.min(.9,Math.max(.012,cam.z*k)),wx=cam.x+(mx-W/2)/cam.z,wy=cam.y+(my-Hh/2)/cam.z;cam={z,x:wx-(mx-W/2)/z,y:wy-(my-Hh/2)/z};draw()}
+function hit(e){if(!N)return 0;const r=cv.getBoundingClientRect(),x=cam.x+(e.clientX-r.left-W/2)/cam.z,y=cam.y+(e.clientY-r.top-Hh/2)/cam.z;let best=0,bd=1e9;for(const n of N.values()){if(!shown(n)||n.t==='c')continue;const d=Math.hypot(n.x-x,n.y-y),lim=Math.max(R[n.t]+8,(e.pointerType==='touch'?16:7)/cam.z);if(d<lim&&d<bd){bd=d;best=n.id}}return best}
+const KIND={s:'Small passive',a:'Attribute node',n:'Notable',k:'Keystone',j:'Jewel socket',as:'Ascendancy start'};
+function info(id){const n=N.get(id),f=face(n),on=has(B,id),p=on?null:path(B,id),AT={S:'Strength',D:'Dexterity',I:'Intelligence'};const st=n.t==='a'&&on?['+5 to '+AT[B.al.get(id)||'S']]:f.s;let s=`<b>${esc(f.n)}</b><i>${KIND[n.t]}${B===G&&order.has(id)?', point '+order.get(id)+' of this plan':''}</i>`+st.map(x=>`<div>${esc(x)}</div>`).join('')+(n.ch?n.ch.map(c=>`<div>${esc(c[0])}: ${esc(c[1].join(', '))}</div>`).join(''):'');
+return s+(n.t==='as'?'':`<i>${on?'Taken':p?p.length+(p.length===1?' point':' points')+' to reach':'Can\u2019t be reached yet'}</i>`)}
+function tipAt(e){const t=$('tip');if(!hover){t.hidden=true;return}t.innerHTML=info(hover);t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(6,Math.min(innerWidth-w-8,e.clientX+18))+'px';t.style.top=Math.max(6,Math.min(innerHeight-h-8,e.clientY+18))+'px'}
+function pick(id){sel=id;const p=$('pick');if(!id){p.hidden=true;draw();return}const n=N.get(id),on=B.al.has(id);p.innerHTML=info(id)+'<div class="row">'+(n.t==='a'&&on?['S','D','I'].map(a=>`<button data-at="${a}" aria-pressed="${B.al.get(id)===a}">${{S:'Strength',D:'Dexterity',I:'Intelligence'}[a]}</button>`).join(''):'')+(on?'<button data-rm>Remove</button>':path(B,id)?'<button class="hot" data-ok>Take it</button>':'')+'<button data-x>Close</button></div>';p.hidden=false;draw()}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=sel;if(b.dataset.at)toggle(id,b.dataset.at);else if('rm'in b.dataset||'ok'in b.dataset)toggle(id);pick(0)};
+const ptr=new Map;let moved=0,pinch=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1)moved=0;pinch=0;cv.focus({preventScroll:true})};
+cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o){const h=hit(e);if(h!==hover){hover=h;hpath=h&&!has(B,h)?path(B,h):null;cv.style.cursor=h?'pointer':'grab';draw()}tipAt(e);return}
+const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=cv.getBoundingClientRect();if(pinch)zoom(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d;moved=99}else if(moved>4){cam.x-=dx/cam.z;cam.y-=dy/cam.z;$('tip').hidden=true;draw()}};
+const up=e=>{const was=ptr.delete(e.pointerId);if(!was||e.type!=='pointerup'||moved>6||ptr.size)return;const id=hit(e);if(!id){pick(0);return}if(e.pointerType==='touch'||N.get(id).t==='a'&&B.al.has(id))pick(id);else{pick(0);toggle(id);hpath=null;tipAt(e)}};
+cv.onpointerup=up;cv.onpointercancel=up;cv.onpointerleave=()=>{hover=0;hpath=null;$('tip').hidden=true;draw()};
+cv.addEventListener('wheel',e=>{if(view!=='planner'&&document.activeElement!==cv&&!e.ctrlKey)return;e.preventDefault();const r=cv.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+cv.onkeydown=e=>{const s=60/cam.z,k=e.key;if(k==='ArrowLeft')cam.x-=s;else if(k==='ArrowRight')cam.x+=s;else if(k==='ArrowUp')cam.y-=s;else if(k==='ArrowDown')cam.y+=s;else if(k==='+'||k==='=')return zoom(1.25);else if(k==='-')return zoom(.8);else if((e.ctrlKey||e.metaKey)&&k==='z')$(e.shiftKey?'redo':'undo').click();else return;e.preventDefault();draw()};
+$('zi').onclick=()=>zoom(1.4);$('zo').onclick=()=>zoom(1/1.4);$('fit').onclick=()=>fit();$('fa').onclick=()=>{cam={x:0,y:0,z:Math.min(W,Hh)/3000};draw()};
+$('undo').onclick=()=>{const h=H();if(h[0].length){h[1].push(enc(B));restore(h[0].pop())}};$('redo').onclick=()=>{const h=H();if(h[1].length){h[0].push(enc(B));restore(h[1].pop())}};
+$('reset').onclick=()=>{push();if(B===G){setPoint(point);return}B.al=new Map;changed()};
+let qi=0;$('q').oninput=()=>{const t=$('q').value.trim().toLowerCase();qi=0;if(t.length<2)match=null;else{match=new Set;for(const n of N?.values()||[]){if(!shown(n)||n.t==='c'||n.t==='as')continue;const f=face(n);if((f.n+' '+f.s.join(' ')).toLowerCase().includes(t))match.add(n.id)}}$('qn').textContent=match?match.size+' found':'';draw()};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&match?.size){const o=N.get(cls(B).start),l=[...match].sort((a,b)=>Math.hypot(N.get(a).x-o.x,N.get(a).y-o.y)-Math.hypot(N.get(b).x-o.x,N.get(b).y-o.y)),n=N.get(l[qi++%l.length]);cam={x:n.x,y:n.y,z:.2};pick(n.id)}};
+
+/* panels */
+function ui(){if(!N)return;const[p,a]=cost(B),t=totals(B),bd=budget(B.lvl);$('pts').innerHTML=`<div><b class="${p>bd?'over':''}">${p} / ${bd}</b>passive points</div><div><b class="${a>8?'over':''}">${a} / 8</b>ascendancy</div>`;
+if(document.activeElement!==$('lvl'))$('lvl').value=B.lvl;$('att').innerHTML=[['S','Strength'],['D','Dexterity'],['I','Intelligence']].map(([k,n])=>`<button data-a="${k}" aria-pressed="${attr===k}" aria-label="${n}, ${t.A[k]} total"><b class="${attr===k?'':k}">${t.A[k]}</b><span class="small">${n}</span></button>`).join('');
+$('sum').innerHTML=t.rows.map(r=>`<li>${esc(r[0])}</li>`).join('')||'<li class="dim">Click a node to start. The shortest path to it is taken for you.</li>';
+$('undo').disabled=!H()[0].length;$('redo').disabled=!H()[1].length;const ed=$('edited');ed.hidden=!(B===G&&edited);if(!ed.hidden)ed.textContent='You changed this tree. Reset puts the plan back.';
+$('reset').textContent=B===G?'Reset to plan':'Clear';draw()}
+$('att').onclick=e=>{const b=e.target.closest('button');if(b){attr=b.dataset.a;ui()}};$('lvl').oninput=()=>{const v=+$('lvl').value;if(v>=1&&v<=100){B.lvl=Math.floor(v);if(B===P)LS.set('draft',{c:enc(P),n:P.name});ui()}};
+const bubble=(g,x=0)=>{const i=PLAN.gems[g][0];return`<div class="gem" style="background-image:url(gems.webp);background-position:${i/(PLAN.nskill-1)*100}% 0"></div>`};
+const stageOf=p=>{const i=STAGES.findIndex(s=>p<=s.cap);return i<0?8:i};
+function setPoint(p,keep){point=Math.max(0,Math.min(123,p));if(!keep)stage=stageOf(point);const s=STAGES[stage];G.al=new Map(PLAN.plan.slice(0,point));for(const[,ids]of ascOrder(variant).slice(0,s.as/2))for(const i of ids)G.al.set(i,'');G.lvl=levelFor(point);edited=false;hist.G=[[],[]];LS.set('pos',{point,stage,variant});guide();if(B===G)ui()}
+function guide(){const s=STAGES[stage];$('pt').value=point;$('prev').disabled=!point;$('next').disabled=point>122;
+[...$('stages').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));[...$('vars').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===variant));$('vnote').textContent=VARS[variant][1];
+if(!N)return;const AT={S:['Strength','S'],D:['Dexterity','D'],I:['Intelligence','I']};const lab=([i,a])=>{const n=N.get(i);return a?`<span class="${a}">+5 ${AT[a][0]}</span>`:esc(face(n,G).n)};
+const nx=PLAN.plan[point];$('now').innerHTML=nx?`<span class="dim">Point ${point+1}, around level ${levelFor(point+1)}</span><b>${lab(nx)}</b><span>${nx[1]?'Choose '+AT[nx[1]][0]+' when you click it.':esc(face(N.get(nx[0]),G).s.join('. '))}</span>`:'<b>All 123 points spent</b><span>That is every point in the plan.</span>';
+const from=stage?STAGES[stage-1].cap:0,seg=PLAN.plan.slice(from,s.cap),gr=[];let buf=[],st=from+1;seg.forEach((x,j)=>{const n=N.get(x[0]);if(n.t==='n'){gr.push([st,from+j+1,n,buf]);buf=[];st=from+j+2}else buf.push(x)});if(buf.length)gr.push([st,s.cap,null,buf]);
+const small=b=>{const m=new Map;b.forEach(x=>{const k=lab(x);m.set(k,(m.get(k)||0)+1)});return[...m].map(([k,c])=>k+(c>1?' \u00d7'+c:'')).join(', ')};
+const ao=ascOrder(variant),an=ao.slice((stage?STAGES[stage-1].as:0)/2,s.as/2);
+$('guide').innerHTML=`<h2>${s.n}, level ${s.l}</h2><p style="font-size:19px">${esc(s.goal)}</p>
+<div style="display:grid;gap:12px"><h3>Boss rotation</h3><ol class="rot">${s.rot.map(r=>`<li><b>${r[0]}</b>${r[1]}</li>`).join('')}</ol><p class="dim">On packs, skip all that: ${stage<2?'slam in, then Boneshatter anything primed.':'Stampede in, then Sunder. Shout first if the pack is big.'}</p></div>
+<div class="two"><div><h3>Skills and supports</h3><p class="dim small">Select a support to see what it does. The gem colour is the attribute it needs. You can use the same support in more than one skill.</p><div>${s.sk.map(k=>`<div class="sk">${bubble(k[0])}<div><b>${k[0]}</b><div class="dim">${k[1]}</div><div class="sup">${k[2].map(g=>`<button data-g="${g}" aria-expanded="false"><span class="dot ${PLAN.gems[g][1]}"></span>${g}</button>`).join('')}</div></div></div>`).join('')}</div></div>
+<div><h3>Passives, points ${from+1} to ${s.cap}</h3><ol class="steps">${gr.map(([a,b,n,bf])=>`<li><button data-p="${b}" aria-label="Show point ${b} on the tree">${a===b?a:a+'\u2013'+b}</button><div>${n?`<b>${esc(face(n,G).n)}</b><div>${esc(face(n,G).s.join('. '))}</div>`:'<b>Start of the next cluster</b>'}${bf.length?`<div class="dim small">${n?'On the way: ':''}${small(bf)}</div>`:''}</div></li>`).join('')}</ol>
+${an.length?`<h3>Ascendancy</h3><ol class="asc">${an.map(x=>`<li><b>${x[0]}</b><div>${x[2]}</div><div class="dim small">2 points</div></li>`).join('')}</ol>`:''}</div></div>
+<div class="two"><div><h3>Do this before you move on</h3><div class="chk">${s.q.map((q,i)=>{const id='t-'+s.id+'-'+i;return`<label><input type="checkbox" id="${id}" ${ticks[id]?'checked':''}><span>${esc(q)}</span></label>`}).join('')}</div></div><div><h3>Gear</h3><dl>${s.gear.map(g=>`<dt>${g[0]}</dt><dd>${esc(g[1])}</dd>`).join('')}</dl></div></div>`+(stage>5?`<div class="warn"><b>If mana runs out:</b> Blood Magic is close to your route, and makes skills cost life. Take it only once you have life leech on a ring or gloves, because it eats into the life that keeps you alive.</div>`:'')}
+$('guide').onclick=e=>{const p=e.target.closest('[data-p]'),g=e.target.closest('[data-g]');if(p){setPoint(+p.dataset.p,true);const n=N.get(PLAN.plan[point-1][0]);cam={x:n.x,y:n.y,z:.17};draw();$('tree').scrollIntoView({block:'center'})}if(g){const sk=g.closest('.sk'),o=sk.querySelector('.desc'),same=o&&o.dataset.g===g.dataset.g;o?.remove();sk.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-expanded',false));if(!same){const d=document.createElement('div');d.className='desc';d.dataset.g=g.dataset.g;d.textContent=PLAN.gems[g.dataset.g][2];g.parentNode.after(d);g.setAttribute('aria-expanded',true)}}};
+$('guide').onchange=e=>{if(e.target.id?.startsWith('t-')){ticks={...ticks,[e.target.id]:e.target.checked};LS.set('ticks',ticks);put('progress',{ticks})}};
+$('stages').innerHTML=STAGES.map((s,i)=>`<button data-i="${i}"><b>${s.n}</b><small>Level ${s.l}</small></button>`).join('');$('stages').onclick=e=>{const b=e.target.closest('button');if(b){stage=+b.dataset.i;setPoint(STAGES[stage].cap,true);fit()}};
+$('vars').innerHTML=Object.entries(VARS).map(([k,v])=>`<button data-v="${k}">${v[0]}</button>`).join('')+'<button id="edit">Edit a copy in the planner</button>';
+$('vars').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='edit'){P=dec(enc(G));P.name=VARS[variant][0]+', '+STAGES[stage].n;hist.P=[[],[]];LS.set('draft',{c:enc(P),n:P.name});location.hash='planner'}else{variant=b.dataset.v;setPoint(point,true)}};
+const walk=d=>{setPoint(point+d);const n=N?.get(PLAN.plan[Math.min(122,point)][0]);if(n){const z=Math.max(cam.z,.1);cam={x:n.x,y:n.y,z};draw()}};$('next').onclick=()=>walk(1);$('prev').onclick=()=>walk(-1);$('pt').oninput=()=>setPoint(+$('pt').value);
+
+/* builds */
+let filt='All';const mine=()=>Object.entries(saved).map(([id,s])=>({id,n:s.name||'Unnamed build',d:'',c:s.code,mine:1}));
+$('bf').innerHTML=['All','Bossing','Tanky','Leveling','Mine'].map(f=>`<button data-f="${f}">${f}</button>`).join('');$('bf').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;cards()}};$('bq').oninput=()=>cards();
+function cards(){[...$('bf').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));const L=[{n:VARS.balanced[0],d:'The full plan from level 1 to 100. Forge Hammer and Infernal Cry for fire, Sunder for the stun, Hammer of the Gods to finish.',v:'balanced',t:['Leveling','Bossing','Tanky'],g:['Sunder','Forge Hammer','Infernal Cry','Hammer of the Gods']},{n:VARS.boss[0],d:'Swaps the second ascendancy pick for Crushing Impacts: 25% more damage while the boss is Heavy Stunned.',v:'boss',t:['Bossing'],g:['Forge Hammer','Infernal Cry','Hammer of the Gods']},{n:VARS.tank[0],d:'Swaps it for Stone Skin: 50% more Armour from your body armour. Pick this if you keep dying.',v:'tank',t:['Tanky'],g:['Sunder','Forge Hammer','Time of Need']},{n:'Flame Titan campaign start',d:'Acts 1 and 2 only: Rolling Slam, Boneshatter and Perfect Strike with a white mace.',v:'balanced',st:0,t:['Leveling'],g:['Rolling Slam','Boneshatter','Perfect Strike']},...mine()];
+const q=$('bq').value.toLowerCase(),S=L.filter(b=>(filt==='All'||(filt==='Mine'?b.mine:b.t?.includes(filt)))&&(b.n+' '+b.d+' '+(b.g||[]).join(' ')+' '+(b.c?b.c.split('~').slice(1,3).join(' '):'warrior titan')).toLowerCase().includes(q));
+$('nob').hidden=!!S.length;$('cards').innerHTML=S.map(b=>{const m=b.c&&b.c.split('~');return`<article class="card"><div style="display:grid;gap:10px"><h3>${esc(b.n)}</h3>${b.g?`<div class="row">${b.g.map(g=>bubble(g)).join('')}</div>`:''}<p>${b.mine?`${esc(m[1])}, ${esc(m[2])}. Level ${esc(m[3])}, ${m[4]?m[4].split('.').length:0} taken.`:esc(b.d)}</p></div><div class="row">${b.mine?`<button class="hot" data-open="${esc(b.id)}">Open</button><button data-del="${esc(b.id)}">Delete</button>`:`<button class="hot" data-var="${b.v}" data-st="${b.st??''}">Open build</button>`}</div></article>`}).join('')}
+let arm='';$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.var){variant=d.var;if(d.st!==''){stage=+d.st;setPoint(STAGES[stage].cap,true)}else setPoint(point,true);location.hash='flame-titan'}else if(d.open){if(!N)return;const x=dec(saved[d.open].code);if(x){P=x;P.name=saved[d.open].name;P.id=d.open;hist.P=[[],[]];LS.set('draft',{c:enc(P),n:P.name});location.hash='planner'}}else if(d.del){if(arm!==d.del){arm=d.del;b.textContent='Delete for good?';return}const{[d.del]:_,...r}=saved;saved=r;LS.set('saved',saved);put('build-'+d.del,null);cards()}};
+$('classes').onclick=e=>{const b=e.target.closest('button');if(!b)return;P=blank(b.dataset.c,b.dataset.a);hist.P=[[],[]];LS.set('draft',{c:enc(P),n:''});location.hash='planner'};
+
+/* planner */
+const msg=t=>{$('msg').textContent=t};
+function planner(){$('cls').innerHTML=CL.map(c=>`<option>${c.name}</option>`).join('');$('cls').value=P.cls;$('asc').innerHTML=cls(P).asc.map(a=>`<option>${a[0]}</option>`).join('');$('asc').value=P.asc;$('bn').value=P.name||''}
+$('cls').onchange=()=>{push();const c=CL.find(c=>c.name===$('cls').value);P.cls=c.name;P.asc=c.asc[0][0];P.al=new Map;P.name='';delete P.id;planner();changed();fit()};
+$('asc').onchange=()=>{push();P.asc=$('asc').value;prune(P);changed()};$('bn').oninput=()=>{P.name=$('bn').value;LS.set('draft',{c:enc(P),n:P.name})};
+$('save').onclick=async()=>{if(!N)return;const id=P.id||(P.id=Date.now().toString(36));const r={name:P.name||P.asc+' build',code:enc(P)};saved={...saved,[id]:r};LS.set('saved',saved);cards();msg('Saving');const ok=await put('build-'+id,r);msg(ok?'Saved to your builds.':'Saved in this browser only. Copy the code to keep it elsewhere.')};
+const box=v=>{$('codebox').hidden=false;$('code').value=v;$('code').focus();$('code').select()};
+$('copy').onclick=async()=>{const c=enc(P);try{await navigator.clipboard.writeText(c);msg('Build code copied.')}catch{box(c);msg('Copy the code from the box.')}};$('load1').onclick=()=>box('');
+$('codego').onclick=()=>{const b=N&&dec($('code').value);if(!b){msg('That is not a build code from this page.');return}push();b.name=P.name;P=b;B=P;planner();changed();fit();$('codebox').hidden=true;msg('Build loaded.')};
+
+/* views */
+function go(){const v=['builds','flame-titan','planner'].includes(location.hash.slice(1))?location.hash.slice(1):'builds';view=v;document.body.dataset.view=v;for(const x of['builds','flame-titan','planner'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+$('tree').hidden=v==='builds';$('tip').hidden=true;pick(0);if(v!=='builds'){B=v==='planner'?P:G;$(v==='planner'?'slotP':'slotG').append($('tree'));if(N){if(v==='planner')planner();size();ui();fit()}}scrollTo(0,0)}
+addEventListener('hashchange',go);
+function mini(){const c=$('mini'),g=blank();g.al=new Map(PLAN.plan.slice(0,115));const f=frame([47175,...g.al.keys()],1080,720);paint(c.getContext('2d'),1080,720,f,1,g,true)}
+
+/* saving across devices */
+async function put(id,v){if(!store)return false;try{const d=store.db.doc('data/users/'+store.me+'/'+id);await(v?d.set(v):d.delete());return true}catch{return false}}
+async function sync(){try{const db=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!db||!u)return;const me=await u.id();if(!me)return;store={db,me};const s=await db.collection('data/users/'+me).get();if(s.metadata?.fromCache)return;const r={};for(const d of s.docs){const x=d.data();if(d.id==='progress')ticks={...ticks,...x.ticks};else if(d.id.startsWith('build-')&&typeof x.code==='string')r[d.id.slice(6)]={name:String(x.name),code:x.code}}saved={...saved,...r};LS.set('saved',saved);LS.set('ticks',ticks);cards();for(const i in ticks){const e=$(i);if(e)e.checked=ticks[i]}}catch{}}
+
+/* boot */
+const pos=LS.get('pos');if(pos){variant=VARS[pos.variant]?pos.variant:'balanced';point=+pos.point||0;stage=STAGES[pos.stage]?pos.stage:stageOf(point)}
+cards();guide();go();
+(async()=>{try{const r=await fetch('tree.json');if(!r.ok)throw 0;const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('load').textContent='Loading the passive tree, '+Math.round(got/1024)+' KB'}
+const D=JSON.parse(await new Blob(ch).text());N=new Map;for(const x of D){if(x.k==='classes')CL=x.v;else if(x.k==='n')N.set(x.id,x);else EDGE.push(...x.v)}
+for(const e of EDGE){for(const[a,b]of[[e[0],e[1]],[e[1],e[0]]]){if(!ADJ.has(a))ADJ.set(a,[]);ADJ.get(a).push(b)}}for(const l of ADJ.values())l.sort((a,b)=>a-b);
+for(const[i,n]of N)if(!ADJ.has(i)&&n.t!=='c')N.delete(i);PLAN.plan.forEach((x,i)=>order.set(x[0],i+1));$('load').remove();
+$('classes').innerHTML=CL.map(c=>`<div><h3>${c.name}</h3>${c.asc.map(a=>`<button data-c="${c.name}" data-a="${esc(a[0])}">${esc(a[0])}</button>`).join('')}</div>`).join('');
+const dr=LS.get('draft'),d=dr&&dec(dr.c);if(d){P=d;P.name=dr.n||''}
+setPoint(point,true);mini();go();
+const im=new Image;im.onload=()=>{const mk=dim=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.beginPath();for(let y=24;y<im.height;y+=48)for(let x=24;x<im.width;x+=48){g.moveTo(x+24,y);g.arc(x,y,24,0,7)}g.fill();g.globalCompositeOperation='source-in';g.drawImage(im,0,0);if(dim){g.globalCompositeOperation='source-atop';g.fillStyle='#120b0ca6';g.fillRect(0,0,c.width,c.height)}return c};atlas=mk(false);atlasDim=mk(true);draw()};im.src='passives.webp';
+document.fonts?.ready.then(draw)}catch(e){console.error(e);const l=$('load');if(l)l.textContent='The passive tree didn\u2019t load. Reload the page to try again.'}})();
+sync()}
+</script></body></html>
