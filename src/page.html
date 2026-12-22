@@ -62,7 +62,10 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0;margin:0}dt,dd{p
 footer{background:var(--deep)}
 @media(max-width:900px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}#tree{grid-template-columns:minmax(0,1fr)}.side,[data-view=planner] .side{max-height:none;min-height:0}.stage,[data-view=planner] .stage{height:62vh;min-height:360px}}
 @media(max-width:520px){nav b{display:none}nav{justify-content:space-between}dl{grid-template-columns:92px minmax(0,1fr)}.steps li{grid-template-columns:58px minmax(0,1fr)}}
-</style></head><body data-view="builds">
+#gate{position:fixed;inset:0;z-index:99;background:var(--deep);display:grid;place-items:center;padding:24px;overflow:auto}#gate form{display:grid;gap:14px;width:100%;max-width:360px}body.locked{overflow:hidden}
+</style></head><body data-view="builds" class="locked">
+<div id="gate"><form id="gf"><h1>PoE2 Build Planner</h1><label for="gp">Enter the password to open the site</label><input id="gp" type="password" autocomplete="current-password" autocapitalize="characters" required autofocus><button class="hot">Open</button><p id="gm" role="alert"></p><p class="small dim">Unofficial fan site.</p></form></div>
+<div id="app" inert>
 <nav><b>Flame Titan</b><a href="#builds">Builds</a><a href="#flame-titan">Act by act</a><a href="#planner">Planner</a></nav>
 
 <section id="v-builds">
@@ -87,7 +90,8 @@ footer{background:var(--deep)}
 <aside class="side"><div class="pts" id="pts"></div><label class="small dim">Character level <input id="lvl" type="number" min="1" max="100"></label><div><span class="small dim">New attribute nodes give</span><div class="att" id="att"></div></div><p id="edited" class="small" hidden></p><h3>Your totals</h3><ul id="sum"></ul></aside></div>
 <div id="tip" hidden></div>
 
-<footer class="band"><div class="in small dim"><p>Tree, node stats and gem text: patch 1.0 data from the Path of Building Community export, checked 22 December 2026. Passive and gem artwork belongs to Grinding Gear Games. This is a personal fan page.</p><p>Gem setups, notables and gear follow current 1.0 guides: <a href="https://rankedboost.com/path-of-exile-2/builds/sunder-titan/">RankedBoost Sunder Titan</a>, <a href="https://raiddex.com/en/path-of-exile-2/builds/slam-titan">RaidDex Slam Titan</a>, <a href="https://mobalytics.gg/poe-2/builds/slam-warrior-leveling-build">Mobalytics slam leveling</a>, <a href="https://allthings.how/path-of-exile-2-permanent-quest-bonuses/">AllThings.How quest bonuses</a>, <a href="https://timesaver.gg/tools/poe-2/ascendancy/points">Timesaver ascendancy points</a>. The node order, and the fire and stun notables added to it, are this page's own route and have not been damage-tested in game.</p><p>The points budget is one per level plus 24 from quests, four in each act, as Path of Building counts them. Weapon-set points are treated as one shared tree because both sets hold the same mace. For other classes, special choice nodes inside ascendancies are shown but their limits aren't enforced.</p></div></footer>
+<footer class="band"><div class="in small dim"><p>Tree, node stats and gem text: patch 1.0 data from the Path of Building Community export, checked 22 December 2026. Passive and gem artwork belongs to Grinding Gear Games. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p><p>Gem setups, notables and gear follow current 1.0 guides: <a href="https://rankedboost.com/path-of-exile-2/builds/sunder-titan/">RankedBoost Sunder Titan</a>, <a href="https://raiddex.com/en/path-of-exile-2/builds/slam-titan">RaidDex Slam Titan</a>, <a href="https://mobalytics.gg/poe-2/builds/slam-warrior-leveling-build">Mobalytics slam leveling</a>, <a href="https://allthings.how/path-of-exile-2-permanent-quest-bonuses/">AllThings.How quest bonuses</a>, <a href="https://timesaver.gg/tools/poe-2/ascendancy/points">Timesaver ascendancy points</a>. The node order, and the fire and stun notables added to it, are this page's own route and have not been damage-tested in game.</p><p>The points budget is one per level plus 24 from quests, four in each act, as Path of Building counts them. Weapon-set points are treated as one shared tree because both sets hold the same mace. For other classes, special choice nodes inside ascendancies are shown but their limits aren't enforced.</p></div></footer>
+</div>
 
 <script>
 {const PLAN=/*PLAN*/;
@@ -280,6 +284,14 @@ function mini(){const c=$('mini'),g=blank();g.al=new Map(PLAN.plan.slice(0,115))
 /* saving across devices */
 async function put(id,v){if(!store)return false;try{const d=store.db.doc('data/users/'+store.me+'/'+id);await(v?d.set(v):d.delete());return true}catch{return false}}
 async function sync(){try{const db=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!db||!u)return;const me=await u.id();if(!me)return;store={db,me};const s=await db.collection('data/users/'+me).get();if(s.metadata?.fromCache)return;const r={};for(const d of s.docs){const x=d.data();if(d.id==='progress')ticks={...ticks,...x.ticks};else if(d.id.startsWith('build-')&&typeof x.code==='string')r[d.id.slice(6)]={name:String(x.name),code:x.code}}saved={...saved,...r};LS.set('saved',saved);LS.set('ticks',ticks);cards();for(const i in ticks){const e=$(i);if(e)e.checked=ticks[i]}}catch{}}
+
+/* front door: keeps casual visitors out. It is not strong security, because the site's files are public. */
+const GATE='7f079827b49f98e9d1e29a59a4dc3e002ba87e3d77d284e826549d3422e458cf';
+const enter=()=>{$('gate').remove();$('app').inert=false;document.body.classList.remove('locked')};
+$('gf').onsubmit=async e=>{e.preventDefault();const t=new TextEncoder(),m=$('gm');if(!globalThis.crypto?.subtle){m.textContent='Open this site over https or on localhost to unlock it.';return}
+const k=await crypto.subtle.importKey('raw',t.encode($('gp').value.trim().toUpperCase()),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode('poe2buildplanner'),iterations:200000},k,256);
+if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===GATE){LS.set('gate',GATE);enter()}else{m.textContent='Wrong password. Try again.';$('gp').select()}};
+if(LS.get('gate')===GATE)enter();
 
 /* boot */
 const pos=LS.get('pos');if(pos){variant=VARS[pos.variant]?pos.variant:'balanced';point=+pos.point||0;stage=STAGES[pos.stage]?pos.stage:stageOf(point)}

@@ -17,6 +17,16 @@ python -m http.server 8000
 
 Then open http://localhost:8000. Saved builds stay in that browser. Use **Copy code** to move one.
 
+## Password
+
+The page asks for a password on the first visit and remembers it in that browser. Capitals don't matter. It keeps casual visitors out, but it is not real security: anyone who can read these files can get around it.
+
+To change it, replace the `GATE` value in `src/page.html` with the output of this (type the new password in capitals), then rebuild:
+
+```
+python -c "import hashlib;print(hashlib.pbkdf2_hmac('sha256',input('Password: ').encode(),b'poe2buildplanner',200000).hex())"
+```
+
 ## What's here
 
 | Path | What it is |
