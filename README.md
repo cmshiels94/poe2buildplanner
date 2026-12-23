@@ -16,7 +16,7 @@ cd site
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000. Saved builds stay in that browser. To share one, press **Copy code** in the planner and send it. Your friend pastes it under **Load code** and presses **Save**.
+Then open http://localhost:8000. Saved builds stay in that browser. To share one, press **Copy code** in the planner and send it. Your friend pastes it under **Load code** and presses **Save**. A text file with a build code in it works too: drop it anywhere on the page.
 
 ## Host it
 
