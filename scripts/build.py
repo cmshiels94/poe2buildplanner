@@ -100,13 +100,15 @@ print(len(plan))
 # gems
 txt=open(DATA+'Gems.lua').read()
 b=re.findall(r'\n\t\["([^"]+)"\] = \{(.*?)\n\t\}',txt,re.S);SK={}
-for f in ['act_str','sup_str','sup_dex','sup_int','other']:
+for f in ['act_str','act_dex','act_int','sup_str','sup_dex','sup_int','other']:
   s=open(f'{DATA}{f}.lua').read()
   for m in re.finditer(r'\nskills\["([^"]+)"\] = \{(.*?)(?=\nskills\[|\Z)',s,re.S): SK[m[1]]=m[2]
 sa=open(DATA+'SkillAssets.lua').read();gi={}
 for m in re.finditer(r'\["(gem-icons_[^"]+)"\]=\{(.*?)\n\t\t\}',sa,re.S):
   for q in re.finditer(r'\["([^"]+)"\]=(\d+)',m[2]): gi.setdefault(q[1].lower(),(m[1].replace('.zst',''),int(q[2])-1))
 want="Rolling Slam,Boneshatter,Infernal Cry,Herald of Ash,Mace Strike,Leap Slam,Perfect Strike,Earthquake,Sunder,Forge Hammer,Stampede,Hammer of the Gods,Overwhelming Presence,Time of Need,Fist of War I,Fist of War II,Fist of War III,Rage I,Rage III,Fire Attunement,Window of Opportunity I,Tireless,Magnified Area I,Magnified Area II,Impact Shockwave,Rapid Attacks I,Rapid Attacks II,Efficiency I,Efficiency II,Infernal Empowerment,Unstable Ground,Aftershock I,Aftershock II,Raging Cry,Heavy Swing,Heft,Elemental Armament I,Elemental Armament II,Elemental Penetration,Cooldown Recovery II,Concentrated Area,Crater".split(',')
+cod=json.load(open(ROOT+'/src/cod-build.json',encoding='utf-8'))
+want=list(dict.fromkeys(want+[x for s in cod['skills'] for x in [s[0]]+s[2]]))
 gems={};gl=[]
 for w in want:
   v=[v for k,v in b if f'name = "{w}"' in v][-1];g=re.search(r'grantedEffectId = "([^"]+)"',v)[1];e=SK[g]
@@ -121,6 +123,7 @@ gt.save(O+'gems.webp',quality=85)
 p=dict(plan=plan,gems=gems,nskill=len(gl))
 html=open(ROOT+'/src/page.html',encoding='utf-8').read()
 html=html.replace('/*GEAR*/',open(ROOT+'/src/gear.js',encoding='utf-8').read())
+html=html.replace('/*COD*/',json.dumps(cod,separators=(',',':'),ensure_ascii=False).replace('<','\\u003c'))
 open(O+'index.html','w',encoding='utf-8').write(html.replace('/*PLAN*/',json.dumps(p,separators=(',',':'),ensure_ascii=False).replace('<','\\u003c')))
 import gear
 gear.build(O+'gear.json')

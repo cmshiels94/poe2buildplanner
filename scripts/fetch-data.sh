@@ -10,7 +10,7 @@ get() { echo "  $1"; curl -sfL --retry 3 -o "data/$(basename "$1")" "$BASE/$1"; 
 get TreeData/1_0/tree.json
 get Data/Gems.lua
 get Data/Skills/SkillAssets.lua
-for f in act_str sup_str sup_dex sup_int other; do get "Data/Skills/$f.lua"; done
+for f in act_str act_dex act_int sup_str sup_dex sup_int other; do get "Data/Skills/$f.lua"; done
 for f in 64_64 128_128 172_172 176_176; do get "TreeData/1_0/skills_${f}_BC1.dds.zst"; done
 get Data/Skills/gem-icons_64_64_BC1.dds.zst
 get Data/Skills/gem-icons_108_108_RGBA.dds.zst
