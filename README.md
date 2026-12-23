@@ -2,7 +2,7 @@
 
 A Path of Exile 2 build site for patch 1.0: a clickable planner on the full passive tree for every class, gear for every act by type of build, and a full fire Titan (Warrior) plan from level 1 to endgame.
 
-- **Builds:** three versions of the Flame Titan, everyone's saved builds, and a blank tree for any class.
+- **Builds:** the Flame Titan, your saved builds, and a blank tree for any class.
 - **Gear:** 19 types of build, 6 kinds of defence and 9 stages from Act 1 to level 100. Each slot gets a best, good and stopgap item, plus uniques worth wearing.
 - **Act by act:** gems, boss rotation, gear, quest checklist and 123 numbered passive points.
 - **Planner:** shortest-path node picking, search, undo, stat totals, and build codes to copy and load.

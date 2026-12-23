@@ -1,30 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Path of Exile 2 Build Planner</title>
-<meta name="claude:search" content="A Path of Exile 2 build site and planner for patch 1.0. Browse Flame Titan warrior builds, follow the plan act by act from level 1 to endgame, and click nodes on the full passive skill tree to plan any class. Dark forge look with hot-metal gold paths. Also called a skill tree planner, build guide or theorycrafting tool.">
+<meta name="claude:search" content="A Path of Exile 2 build site and planner for patch 1.0. Follow the Flame Titan warrior plan act by act from level 1 to endgame, and click nodes on the full passive skill tree to plan any class. Joker-style purple and acid green look with gold paths. Also called a skill tree planner, build guide or theorycrafting tool.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1a1112;--deep:#120b0c;--slab:#2a1a1a;--line:#4a2e2b;--ink:#f6ebdf;--dim:#c9b0a2;--hot:#e8472b;--gold:#ffd07a;--S:#ff6b5e;--D:#63d17a;--I:#6fb0ff}
+:root{color-scheme:dark;--bg:#160d20;--deep:#0e0716;--slab:#261538;--line:#4b3266;--ink:#f3edf8;--dim:#bba9cf;--hot:#a4e02a;--on-hot:#142003;--lilac:#cf9dff;--vest:#ffc04d;--S:#ff6b5e;--D:#63d17a;--I:#6fb0ff}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(36px,5vw,52px)}h2{font-size:31px}h3{font-size:23px}
-p{margin:0;max-width:68ch}a{color:var(--gold)}ul,ol{margin:0;padding:0;list-style:none}
+p{margin:0;max-width:68ch}a{color:var(--lilac)}ul,ol{margin:0;padding:0;list-style:none}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button,select,.btn{min-height:44px;padding:8px 14px;background:var(--slab);border:1px solid var(--line);border-radius:4px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button:hover,.btn:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:default}
-button[aria-pressed=true],.btn.hot,button.hot{background:var(--hot);border-color:var(--hot);color:#1a0705;font-weight:700}
+button:hover,.btn:hover{border-color:var(--lilac)}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],.btn.hot,button.hot{background:var(--hot);border-color:var(--hot);color:var(--on-hot);font-weight:700}
 input[type=search],input[type=text],input[type=number]{min-height:44px;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:8px 12px;width:100%}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:3px solid var(--vest);outline-offset:2px}
 .band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:0 auto;display:grid;gap:18px}
 nav{position:sticky;top:0;z-index:20;background:var(--deep);display:flex;align-items:center;gap:4px;padding:6px max(4vw,16px);border-bottom:3px solid var(--hot)}
-nav b{font:700 25px "Grenze Gotisch",Georgia,serif;margin-right:auto;white-space:nowrap}nav a{padding:10px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:4px;white-space:nowrap}nav a[aria-current=page]{background:var(--hot);color:#1a0705}
+nav b{font:700 25px "Grenze Gotisch",Georgia,serif;margin-right:auto;white-space:nowrap}nav a{padding:10px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:4px;white-space:nowrap}nav a[aria-current=page]{background:var(--hot);color:var(--on-hot)}
 section[hidden],[hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{color:var(--dim)}.small{font-size:15px}
 /* builds */
-.hero{background:linear-gradient(100deg,#6b1a10,#a92c14 55%,#e8472b)}.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:32px}
-.hero canvas{width:100%;height:auto;aspect-ratio:3/2;background:var(--deep);border-radius:6px;box-shadow:0 10px 0 #3a0d07}
-.hero p{font-size:19px}.hero .btn{background:var(--deep);border-color:var(--deep)}.hero .btn.hot{background:var(--gold);border-color:var(--gold)}
+.hero{background:linear-gradient(100deg,#2c0d4d,#55199a 55%,#7a2fd1)}.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:32px}
+.hero canvas{width:100%;height:auto;aspect-ratio:3/2;background:var(--deep);border-radius:6px;box-shadow:0 10px 0 #210a3b}
+.hero p{font-size:19px}.hero .btn{background:var(--deep);border-color:var(--deep)}.hero .btn.hot{background:var(--hot);border-color:var(--hot)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .card{background:var(--slab);border-radius:6px;padding:18px;display:grid;gap:12px;align-content:space-between}.card .gem{width:44px;height:44px}.card p{font-size:16px}
 .classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px 26px}.classes button{width:100%;justify-content:flex-start;margin-top:6px}
@@ -34,8 +34,8 @@ section[hidden],[hidden]{display:none!important}
 .now{background:var(--deep);padding:14px 16px;border-radius:6px;display:grid;gap:4px;min-height:92px}
 .now b{font-size:19px}
 .gpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.gpick label{display:grid;gap:4px}.gpick select{justify-content:start;width:100%}
-.slot{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:12px}.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tier{background:var(--slab);padding:14px 16px;display:grid;gap:6px;align-content:start;border-radius:4px}.tier h4,.uq h4{margin:0;font-size:19px;line-height:1.2}.tier em,.uq em{font-style:normal;color:var(--dim);font-size:15px}.tier .tg{font-weight:700;color:var(--dim)}.tier:first-child .tg{color:var(--gold)}.tier li{padding:3px 0;line-height:1.35}.imp{color:var(--gold)}
-.slot summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold)}.uqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}.uq{display:grid;gap:4px;align-content:start}
+.slot{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:12px}.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tier{background:var(--slab);padding:14px 16px;display:grid;gap:6px;align-content:start;border-radius:4px}.tier h4,.uq h4{margin:0;font-size:19px;line-height:1.2}.tier em,.uq em{font-style:normal;color:var(--dim);font-size:15px}.tier .tg{font-weight:700;color:var(--dim)}.tier:first-child .tg{color:var(--hot)}.tier li{padding:3px 0;line-height:1.35}.imp{color:var(--lilac)}
+.slot summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--lilac)}.uqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}.uq{display:grid;gap:4px;align-content:start}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 /* tree */
 #tree{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--deep);border-radius:6px;overflow:hidden}
@@ -44,24 +44,24 @@ section[hidden],[hidden]{display:none!important}
 [data-view=planner] .stage{height:calc(100vh - 210px);min-height:420px}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--dim)}
 .side{padding:14px;overflow-y:auto;display:grid;gap:14px;align-content:start;max-height:min(72vh,720px)}[data-view=planner] .side{max-height:calc(100vh - 210px);min-height:420px}
-.side li{font-size:15.5px;line-height:1.35;padding:4px 0;border-bottom:1px solid #33201f}
-.pts{display:flex;gap:18px}.pts div{font-size:15px;color:var(--dim)}.pts b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.pts .over{color:var(--hot)}
+.side li{font-size:15.5px;line-height:1.35;padding:4px 0;border-bottom:1px solid #35224a}
+.pts{display:flex;gap:18px}.pts div{font-size:15px;color:var(--dim)}.pts b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.pts .over{color:var(--S)}
 .att{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.att button{padding:4px;flex-direction:column;gap:0;line-height:1.15}.att b{font-size:20px}
 .S{color:var(--S)}.D{color:var(--D)}.I{color:var(--I)}
-#tip{position:fixed;z-index:40;max-width:310px;background:#0b0606f5;border:1px solid var(--gold);border-radius:4px;padding:10px 13px;pointer-events:none;font-size:16px;line-height:1.35}#tip b{font:700 21px "Grenze Gotisch",serif;color:var(--gold);display:block}#tip i{color:var(--dim);font-style:normal;font-size:15px;display:block}
-#pick{position:absolute;left:8px;right:8px;bottom:8px;background:#0b0606f5;border:1px solid var(--gold);border-radius:6px;padding:12px;display:grid;gap:8px;max-width:420px;max-height:80%;overflow:auto}#pick b{font-size:19px;color:var(--gold)}
+#tip{position:fixed;z-index:40;max-width:310px;background:#0b0512f5;border:1px solid var(--lilac);border-radius:4px;padding:10px 13px;pointer-events:none;font-size:16px;line-height:1.35}#tip b{font:700 21px "Grenze Gotisch",serif;color:var(--lilac);display:block}#tip i{color:var(--dim);font-style:normal;font-size:15px;display:block}
+#pick{position:absolute;left:8px;right:8px;bottom:8px;background:#0b0512f5;border:1px solid var(--lilac);border-radius:6px;padding:12px;display:grid;gap:8px;max-width:420px;max-height:80%;overflow:auto}#pick b{font-size:19px;color:var(--lilac)}
 /* guide */
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px}.two>div{display:grid;gap:14px;align-content:start}
-.gem{width:52px;height:52px;border-radius:50%;flex:none;background-size:auto 100%;border:2px solid #8d6a4a}
+.gem{width:52px;height:52px;border-radius:50%;flex:none;background-size:auto 100%;border:2px solid #75519b}
 .sk{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.sk>div:last-child{flex:1}.sk b{font-size:19px}
-.sup{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}.sup button{all:unset;cursor:pointer;font-size:16px;padding:5px 0;border-bottom:1px dotted var(--dim)}.sup button:focus-visible{outline:3px solid var(--gold)}
+.sup{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}.sup button{all:unset;cursor:pointer;font-size:16px;padding:5px 0;border-bottom:1px dotted var(--dim)}.sup button:focus-visible{outline:3px solid var(--vest)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:2px;transform:rotate(45deg);margin-right:8px;background:#ddd}.dot.r{background:var(--S)}.dot.g{background:var(--D)}.dot.b{background:var(--I)}
 .desc{background:var(--deep);padding:8px 12px;margin-top:8px;font-size:16px;border-radius:4px}
 .steps li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.steps li>button{min-height:44px;padding:4px;align-self:start}.steps b{font-size:18px}
-.rot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:3px;counter-reset:r}.rot li{background:var(--slab);padding:14px;border-top:5px solid var(--hot)}.rot li:nth-last-child(1){background:var(--hot);color:#1a0705}.rot b{display:block;font-size:19px;line-height:1.15}
+.rot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:3px;counter-reset:r}.rot li{background:var(--slab);padding:14px;border-top:5px solid var(--hot)}.rot li:nth-last-child(1){background:var(--hot);color:var(--on-hot)}.rot b{display:block;font-size:19px;line-height:1.15}
 .chk label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--hot);margin:2px 0}.chk input:checked+span{color:var(--dim);text-decoration:line-through}
 dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0;margin:0}dt,dd{padding:9px 0;margin:0;border-bottom:1px solid var(--line)}dt{font-weight:700}
-.warn{border-top:5px solid var(--gold);background:var(--slab);padding:14px 16px}
+.warn{border-top:5px solid var(--lilac);background:var(--slab);padding:14px 16px}
 .asc{display:grid;gap:6px}.asc li{padding:10px 0;border-bottom:1px solid var(--line)}
 footer{background:var(--deep)}
 @media(max-width:900px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}#tree{grid-template-columns:minmax(0,1fr)}.side,[data-view=planner] .side{max-height:none;min-height:0}.stage,[data-view=planner] .stage{height:62vh;min-height:360px}}
@@ -79,7 +79,7 @@ footer{background:var(--deep)}
 </section>
 
 <section id="v-flame-titan" hidden>
-<div class="band"><div class="in"><h1>Flame Titan, act by act</h1><div class="row"><span id="vars" class="row"></span></div><p id="vnote" class="dim"></p>
+<div class="band"><div class="in"><h1>Flame Titan, act by act</h1><div class="row"><button id="edit">Edit a copy in the planner</button></div>
 <div id="stages" class="stages" role="group" aria-label="Stage"></div>
 <div class="walk"><button id="prev" aria-label="Previous point">Back</button><input id="pt" type="range" min="0" max="123" aria-label="Passive points spent"><button id="next" class="hot">Next point</button></div>
 <div class="now" id="now" aria-live="polite"></div><div id="slotG"></div></div></div>
@@ -249,13 +249,11 @@ const STAGES=[
 {id:'max',n:'Level 100',l:'92 to 100',lv:100,cap:123,as:8,goal:'The last eight points go into Giants Bellow and Bolstering Yell, so every hit after Infernal Cry lands harder.',sk:null,rot:null,gear:null,q:['Spend each point in the numbered order']}];
 STAGES.forEach((s,i)=>{for(const k of['sk','rot','gear'])s[k]??=STAGES[i-1][k]});
 const ASC={35453:'',42275:'',38014:'',3762:'',19424:'',60634:'',27418:'',30115:'',13715:'',59372:'',29323:'',24807:''};
-const SECOND={balanced:['Ancestral Empowerment',[38014,3762],'Every second slam is Ancestrally Boosted.'],boss:['Crushing Impacts',[13715,59372],'25% more damage against Heavy Stunned enemies, and every hit is a Crushing Blow.'],tank:['Stone Skin',[29323,24807],'50% more Armour from your body armour.']};
-const VARS={balanced:['Flame Titan','All-round. The version to follow first.'],boss:['Flame Titan boss melter','Trades wide slams for the biggest stun-window damage.'],tank:['Flame Titan iron wall','Trades slam damage for far more armour.']};
-const ascOrder=v=>[['Earthbreaker',[35453,42275],'35% chance for your slams to cause an Aftershock.'],SECOND[v],['Colossal Capacity',[19424,60634],'20 more inventory slots. It is the door to Hulking Form.'],['Hulking Form',[27418,30115],'Small passives are 50% stronger.']];
+const TITAN=[['Earthbreaker',[35453,42275],'35% chance for your slams to cause an Aftershock.'],['Ancestral Empowerment',[38014,3762],'Every second slam is Ancestrally Boosted.'],['Colossal Capacity',[19424,60634],'20 more inventory slots. It is the door to Hulking Form.'],['Hulking Form',[27418,30115],'Small passives are 50% stronger.']];
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LS={get(k){try{return JSON.parse(localStorage.getItem('ft-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('ft-'+k,JSON.stringify(v))}catch{}}};
-let N=null,CL=[],EDGE=[],ADJ=new Map,atlas=null,atlasDim=null,view='builds',stage=1,variant='balanced',point=25;
+let N=null,CL=[],EDGE=[],ADJ=new Map,atlas=null,atlasDim=null,view='builds',stage=1,point=25;
 let attr='S',edited=false,saved=LS.get('saved')||{},ticks=LS.get('ticks')||{},store=null;
 const ACT=[[1,0],[16,4],[33,8],[46,12],[54,16],[61,20],[65,24]];
 const quest=l=>{let q=0;for(const[a,b]of ACT)if(l>=a)q=b;return q};
@@ -291,26 +289,26 @@ return{A,rows:[...m].map(([k,e])=>[k.replace('#',+e.v.toFixed(1)),e.c]).sort((a,
 const cv=$('cv'),cx=cv.getContext('2d');let cam={x:-7000,y:3500,z:.06},W=0,Hh=0,dpr=1,dirty=false,hover=0,hpath=null,match=null,order=new Map,sel=0;
 const R={s:33,a:33,n:52,k:74,j:52,c:120,as:40},ACOL={S:'#ff6b5e',D:'#63d17a',I:'#6fb0ff'};
 const draw=()=>{if(!dirty){dirty=true;requestAnimationFrame(()=>{dirty=false;paint(cx,W,Hh,cam,dpr,B,false)})}};
-function paint(c,w,h,cam,dpr,b,mini){if(!N)return;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#120b0c';c.fillRect(0,0,w,h);const z=cam.z;c.setTransform(dpr*z,0,0,dpr*z,dpr*(w/2-cam.x*z),dpr*(h/2-cam.y*z));
+function paint(c,w,h,cam,dpr,b,mini){if(!N)return;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#0e0716';c.fillRect(0,0,w,h);const z=cam.z;c.setTransform(dpr*z,0,0,dpr*z,dpr*(w/2-cam.x*z),dpr*(h/2-cam.y*z));
 const x0=cam.x-w/2/z-200,x1=cam.x+w/2/z+200,y0=cam.y-h/2/z-200,y1=cam.y+h/2/z+200,vis=n=>n.x>x0&&n.x<x1&&n.y>y0&&n.y<y1;
-if(b.asc){c.fillStyle='#24130f';c.beginPath();c.arc(0,0,1440,0,7);c.fill()}
+if(b.asc){c.fillStyle='#1f1030';c.beginPath();c.arc(0,0,1440,0,7);c.fill()}
 const hp=!mini&&hpath?new Set(hpath):null;c.lineCap='round';
 const seg=(e,A,Z)=>{c.moveTo(A.x,A.y);if(e.length>4){const a=Math.atan2(A.y-e[3],A.x-e[2]),q=Math.atan2(Z.y-e[3],Z.x-e[2]);let d=q-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;c.arc(e[2],e[3],e[4],a,q,d<0)}else c.lineTo(Z.x,Z.y)};
 for(let pass=0;pass<3;pass++){c.beginPath();for(const e of EDGE){if(e[2]===null)continue;const A=N.get(e[0]),Z=N.get(e[1]);if(!(vis(A)||vis(Z))||!shown(A,b)||!shown(Z,b))continue;if(A.t==='c'&&A.id!==cls(b).start||Z.t==='c'&&Z.id!==cls(b).start)continue;const on=has(b,A.id)&&has(b,Z.id),hv=hp&&(hp.has(A.id)||has(b,A.id))&&(hp.has(Z.id)||has(b,Z.id))&&!on;if((on?2:hv?1:0)===pass)seg(e,A,Z)}
-c.strokeStyle=['#5b3f3a','#f6ebdf','#ffd07a'][pass];c.lineWidth=[Math.max(7,.9/z),Math.max(12,2/z),Math.max(15,2.6/z)][pass];c.stroke()}
+c.strokeStyle=['#4c3568','#f3edf8','#ffc04d'][pass];c.lineWidth=[Math.max(7,.9/z),Math.max(12,2/z),Math.max(15,2.6/z)][pass];c.stroke()}
 const big=z>.075&&atlas&&!mini;
 for(const n of N.values()){if(!vis(n)||!shown(n,b))continue;const on=has(b,n.id),r=R[n.t]||33;
-if(n.t==='c'){if(n.id!==cls(b).start)continue;c.fillStyle='#e8472b';c.beginPath();c.arc(n.x,n.y,Math.max(r,7/z),0,7);c.fill();continue}
+if(n.t==='c'){if(n.id!==cls(b).start)continue;c.fillStyle='#d06bff';c.beginPath();c.arc(n.x,n.y,Math.max(r,7/z),0,7);c.fill();continue}
 const fade=match&&!mini&&!match.has(n.id);c.globalAlpha=fade?.22:1;
-const col=n.t==='a'?(on?ACOL[b.al.get(n.id)||'S']:'#b79e90'):on?'#ffd07a':n.t==='k'?'#c98a5a':'#80604f';
+const col=n.t==='a'?(on?ACOL[b.al.get(n.id)||'S']:'#a895bd'):on?'#ffc04d':n.t==='k'?'#a87bd6':'#6d5488';
 if(big&&n.i>=0||big&&n.o){const f=face(n,b),i=f.i;const at=on?atlas:atlasDim;if(n.t==='a'&&on){c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,r,0,7);c.fill()}else if(i>=0)c.drawImage(at,i%30*48,(i/30|0)*48,48,48,n.x-r,n.y-r,2*r,2*r);c.lineWidth=n.t==='s'||n.t==='a'?6:10;c.strokeStyle=col;c.beginPath();c.arc(n.x,n.y,r,0,7);c.stroke()}
 else{const m=n.t==='s'||n.t==='a'?(on?3:1.3):(on?5:2.6);c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,Math.max(r*.8,m/z),0,7);c.fill()}
 if(!mini&&(match&&match.has(n.id)||n.id===sel||hover===n.id)){c.lineWidth=Math.max(12,2.5/z);c.strokeStyle='#fff';c.beginPath();c.arc(n.x,n.y,Math.max(r+18,8/z),0,7);c.stroke()}
 c.globalAlpha=1}
 if(!mini){c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
-if(b===G&&!edited&&z>.09)for(const[i,k]of order){const n=N.get(i);if(!vis(n))continue;const r=R[n.t];c.font='800 '+Math.min(46,Math.max(30,12/z))+'px "Alegreya Sans",sans-serif';c.lineWidth=12;c.strokeStyle='#120b0c';c.fillStyle=has(b,i)?'#fff':'#ffd07a';c.strokeText(k,n.x+r*.85,n.y-r*.95);c.fillText(k,n.x+r*.85,n.y-r*.95)}
-if(z>.085)for(const n of N.values()){if(n.t!=='n'&&n.t!=='k'||!vis(n)||!shown(n,b))continue;const on=has(b,n.id);if(!on&&z<.17)continue;c.font=`700 ${Math.max(34,13/z)}px "Alegreya Sans",sans-serif`;c.lineWidth=12;c.strokeStyle='#120b0c';c.fillStyle=on?'#ffd07a':'#c9b0a2';const y=n.y+R[n.t]+Math.max(26,11/z);c.strokeText(face(n,b).n,n.x,y);c.fillText(face(n,b).n,n.x,y)}}
-if(!mini&&b===G&&!edited&&point<123){const n=N.get(PLAN.plan[point][0]);c.setLineDash([30,20]);c.lineWidth=Math.max(12,3/z);c.strokeStyle='#e8472b';c.beginPath();c.arc(n.x,n.y,Math.max(R[n.t]+30,12/z),0,7);c.stroke();c.setLineDash([])}}
+if(b===G&&!edited&&z>.09)for(const[i,k]of order){const n=N.get(i);if(!vis(n))continue;const r=R[n.t];c.font='800 '+Math.min(46,Math.max(30,12/z))+'px "Alegreya Sans",sans-serif';c.lineWidth=12;c.strokeStyle='#0e0716';c.fillStyle=has(b,i)?'#fff':'#ffc04d';c.strokeText(k,n.x+r*.85,n.y-r*.95);c.fillText(k,n.x+r*.85,n.y-r*.95)}
+if(z>.085)for(const n of N.values()){if(n.t!=='n'&&n.t!=='k'||!vis(n)||!shown(n,b))continue;const on=has(b,n.id);if(!on&&z<.17)continue;c.font=`700 ${Math.max(34,13/z)}px "Alegreya Sans",sans-serif`;c.lineWidth=12;c.strokeStyle='#0e0716';c.fillStyle=on?'#ffc04d':'#bba9cf';const y=n.y+R[n.t]+Math.max(26,11/z);c.strokeText(face(n,b).n,n.x,y);c.fillText(face(n,b).n,n.x,y)}}
+if(!mini&&b===G&&!edited&&point<123){const n=N.get(PLAN.plan[point][0]);c.setLineDash([30,20]);c.lineWidth=Math.max(12,3/z);c.strokeStyle='#d06bff';c.beginPath();c.arc(n.x,n.y,Math.max(R[n.t]+30,12/z),0,7);c.stroke();c.setLineDash([])}}
 function size(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;Hh=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=Hh*dpr;draw()}
 const sizer=new ResizeObserver(size);sizer.observe(cv);
 function frame(ids,w,h){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const i of ids){const n=N.get(i);a=Math.min(a,n.x);b=Math.max(b,n.x);c=Math.min(c,n.y);d=Math.max(d,n.y)}return{x:(a+b)/2,y:(c+d)/2,z:Math.min(.32,Math.max(.012,Math.min(w/(b-a+1300),h/(d-c+1300))))}}
@@ -346,14 +344,14 @@ $('reset').textContent=B===G?'Reset to plan':'Clear';draw()}
 $('att').onclick=e=>{const b=e.target.closest('button');if(b){attr=b.dataset.a;ui()}};$('lvl').oninput=()=>{const v=+$('lvl').value;if(v>=1&&v<=100){B.lvl=Math.floor(v);if(B===P)LS.set('draft',{c:enc(P),n:P.name});ui()}};
 const bubble=(g,x=0)=>{const i=PLAN.gems[g][0];return`<div class="gem" style="background-image:url(gems.webp);background-position:${i/(PLAN.nskill-1)*100}% 0"></div>`};
 const stageOf=p=>{const i=STAGES.findIndex(s=>p<=s.cap);return i<0?8:i};
-function setPoint(p,keep){point=Math.max(0,Math.min(123,p));if(!keep)stage=stageOf(point);const s=STAGES[stage];G.al=new Map(PLAN.plan.slice(0,point));for(const[,ids]of ascOrder(variant).slice(0,s.as/2))for(const i of ids)G.al.set(i,'');G.lvl=levelFor(point);edited=false;hist.G=[[],[]];LS.set('pos',{point,stage,variant});guide();if(B===G)ui()}
+function setPoint(p,keep){point=Math.max(0,Math.min(123,p));if(!keep)stage=stageOf(point);const s=STAGES[stage];G.al=new Map(PLAN.plan.slice(0,point));for(const[,ids]of TITAN.slice(0,s.as/2))for(const i of ids)G.al.set(i,'');G.lvl=levelFor(point);edited=false;hist.G=[[],[]];LS.set('pos',{point,stage});guide();if(B===G)ui()}
 function guide(){const s=STAGES[stage];$('pt').value=point;$('prev').disabled=!point;$('next').disabled=point>122;
-[...$('stages').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));[...$('vars').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===variant));$('vnote').textContent=VARS[variant][1];
+[...$('stages').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
 if(!N)return;const AT={S:['Strength','S'],D:['Dexterity','D'],I:['Intelligence','I']};const lab=([i,a])=>{const n=N.get(i);return a?`<span class="${a}">+5 ${AT[a][0]}</span>`:esc(face(n,G).n)};
 const nx=PLAN.plan[point];$('now').innerHTML=nx?`<span class="dim">Point ${point+1}, around level ${levelFor(point+1)}</span><b>${lab(nx)}</b><span>${nx[1]?'Choose '+AT[nx[1]][0]+' when you click it.':esc(face(N.get(nx[0]),G).s.join('. '))}</span>`:'<b>All 123 points spent</b><span>That is every point in the plan.</span>';
 const from=stage?STAGES[stage-1].cap:0,seg=PLAN.plan.slice(from,s.cap),gr=[];let buf=[],st=from+1;seg.forEach((x,j)=>{const n=N.get(x[0]);if(n.t==='n'){gr.push([st,from+j+1,n,buf]);buf=[];st=from+j+2}else buf.push(x)});if(buf.length)gr.push([st,s.cap,null,buf]);
 const small=b=>{const m=new Map;b.forEach(x=>{const k=lab(x);m.set(k,(m.get(k)||0)+1)});return[...m].map(([k,c])=>k+(c>1?' \u00d7'+c:'')).join(', ')};
-const ao=ascOrder(variant),an=ao.slice((stage?STAGES[stage-1].as:0)/2,s.as/2);
+const ao=TITAN,an=ao.slice((stage?STAGES[stage-1].as:0)/2,s.as/2);
 $('guide').innerHTML=`<h2>${s.n}, level ${s.l}</h2><p style="font-size:19px">${esc(s.goal)}</p>
 <div style="display:grid;gap:12px"><h3>Boss rotation</h3><ol class="rot">${s.rot.map(r=>`<li><b>${r[0]}</b>${r[1]}</li>`).join('')}</ol><p class="dim">On packs, skip all that: ${stage<2?'slam in, then Boneshatter anything primed.':'Stampede in, then Sunder. Shout first if the pack is big.'}</p></div>
 <div class="two"><div><h3>Skills and supports</h3><p class="dim small">Select a support to see what it does. The gem colour is the attribute it needs. You can use the same support in more than one skill.</p><div>${s.sk.map(k=>`<div class="sk">${bubble(k[0])}<div><b>${k[0]}</b><div class="dim">${k[1]}</div><div class="sup">${k[2].map(g=>`<button data-g="${g}" aria-expanded="false"><span class="dot ${PLAN.gems[g][1]}"></span>${g}</button>`).join('')}</div></div></div>`).join('')}</div></div>
@@ -364,18 +362,17 @@ $('guide').addEventListener('click',e=>{if(e.target.closest('[data-gear]'))openG
 $('guide').onclick=e=>{const p=e.target.closest('[data-p]'),g=e.target.closest('[data-g]');if(p){setPoint(+p.dataset.p,true);const n=N.get(PLAN.plan[point-1][0]);cam={x:n.x,y:n.y,z:.17};draw();$('tree').scrollIntoView({block:'center'})}if(g){const sk=g.closest('.sk'),o=sk.querySelector('.desc'),same=o&&o.dataset.g===g.dataset.g;o?.remove();sk.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-expanded',false));if(!same){const d=document.createElement('div');d.className='desc';d.dataset.g=g.dataset.g;d.textContent=PLAN.gems[g.dataset.g][2];g.parentNode.after(d);g.setAttribute('aria-expanded',true)}}};
 $('guide').onchange=e=>{if(e.target.id?.startsWith('t-')){ticks={...ticks,[e.target.id]:e.target.checked};LS.set('ticks',ticks);put('progress',{ticks})}};
 $('stages').innerHTML=STAGES.map((s,i)=>`<button data-i="${i}"><b>${s.n}</b><small>Level ${s.l}</small></button>`).join('');$('stages').onclick=e=>{const b=e.target.closest('button');if(b){stage=+b.dataset.i;setPoint(STAGES[stage].cap,true);fit()}};
-$('vars').innerHTML=Object.entries(VARS).map(([k,v])=>`<button data-v="${k}">${v[0]}</button>`).join('')+'<button id="edit">Edit a copy in the planner</button>';
-$('vars').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='edit'){P=dec(enc(G));P.name=VARS[variant][0]+', '+STAGES[stage].n;hist.P=[[],[]];LS.set('draft',{c:enc(P),n:P.name});location.hash='planner'}else{variant=b.dataset.v;setPoint(point,true)}};
+$('edit').onclick=()=>{P=dec(enc(G));P.name='Flame Titan, '+STAGES[stage].n;hist.P=[[],[]];LS.set('draft',{c:enc(P),n:P.name});location.hash='planner'};
 const walk=d=>{setPoint(point+d);const n=N?.get(PLAN.plan[Math.min(122,point)][0]);if(n){const z=Math.max(cam.z,.1);cam={x:n.x,y:n.y,z};draw()}};$('next').onclick=()=>walk(1);$('prev').onclick=()=>walk(-1);$('pt').oninput=()=>setPoint(+$('pt').value);
 
 /* builds */
 let filt='All';let shared=[],keys=LS.get('keys')||{};const okCode=c=>typeof c==='string'&&c.length<8000&&/^FT1~[^~]+~[^~]*~\d+~[0-9a-zSDI.]*$/.test(c);
 const mine=()=>[...shared.map(b=>({id:b.id,n:b.name,by:b.by,d:'',c:b.code,site:1,mine:b.mine})),...Object.entries(saved).map(([id,s])=>({id,n:s.name||'Unnamed build',d:'',c:s.code,mine:1}))];
 $('bf').innerHTML=['All','Bossing','Tanky','Leveling','Everyone\u2019s','Mine'].map(f=>`<button data-f="${f}">${f}</button>`).join('');$('bf').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;cards()}};$('bq').oninput=()=>cards();
-function cards(){[...$('bf').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));const L=[{n:VARS.balanced[0],d:'The full plan from level 1 to 100. Forge Hammer and Infernal Cry for fire, Sunder for the stun, Hammer of the Gods to finish.',v:'balanced',t:['Leveling','Bossing','Tanky'],g:['Sunder','Forge Hammer','Infernal Cry','Hammer of the Gods']},{n:VARS.boss[0],d:'Swaps the second ascendancy pick for Crushing Impacts: 25% more damage while the boss is Heavy Stunned.',v:'boss',t:['Bossing'],g:['Forge Hammer','Infernal Cry','Hammer of the Gods']},{n:VARS.tank[0],d:'Swaps it for Stone Skin: 50% more Armour from your body armour. Pick this if you keep dying.',v:'tank',t:['Tanky'],g:['Sunder','Forge Hammer','Time of Need']},{n:'Flame Titan campaign start',d:'Acts 1 and 2 only: Rolling Slam, Boneshatter and Perfect Strike with a white mace.',v:'balanced',st:0,t:['Leveling'],g:['Rolling Slam','Boneshatter','Perfect Strike']},...mine()];
+function cards(){[...$('bf').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));const L=[{n:'Flame Titan',d:'The full plan from level 1 to 100. Forge Hammer and Infernal Cry for fire, Sunder for the stun, Hammer of the Gods to finish.',t:['Leveling','Bossing','Tanky'],g:['Sunder','Forge Hammer','Infernal Cry','Hammer of the Gods']},...mine()];
 const q=$('bq').value.toLowerCase(),S=L.filter(b=>(filt==='All'||(filt==='Mine'?b.mine:filt==='Everyone\u2019s'?b.site:b.t?.includes(filt)))&&(b.n+' '+(b.by||'')+' '+b.d+' '+(b.g||[]).join(' ')+' '+(b.c?b.c.split('~').slice(1,3).join(' '):'warrior titan')).toLowerCase().includes(q));
-$('nob').hidden=!!S.length;$('bf').querySelector('[data-f^=Every]').hidden=$('bywrap').hidden=!site;$('cards').innerHTML=S.map(b=>{const m=b.c&&b.c.split('~');return`<article class="card"><div style="display:grid;gap:10px"><h3>${esc(b.n)}</h3>${b.g?`<div class="row">${b.g.map(g=>bubble(g)).join('')}</div>`:''}<p>${m?`${esc(m[1])}, ${esc(m[2])}. Level ${esc(m[3])}, ${m[4]?m[4].split('.').length:0} taken.<br><span class="dim">${b.site?b.by?'By '+esc(b.by):'Saved on the site':site?'Not on the site yet. Open it and press Save.':'Saved in this browser. Open it and copy the code to share it.'}</span>`:esc(b.d)}</p></div><div class="row">${m?`<button class="hot" data-open="${esc(b.id)}">${b.mine?'Open':'Open a copy'}</button>${b.mine?`<button data-del="${esc(b.id)}">Delete</button>`:''}`:`<button class="hot" data-var="${b.v}" data-st="${b.st??''}">Open build</button>`}</div></article>`}).join('')}
-let arm='';$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.var){variant=d.var;if(d.st!==''){stage=+d.st;setPoint(STAGES[stage].cap,true)}else setPoint(point,true);location.hash='flame-titan'}else if(d.open){if(!N)return;const k=shared.find(b=>b.id===d.open),s=k||saved[d.open],x=dec(s.code);if(x){P=x;P.name=s.name;if(!k)P.id=d.open;else if(k.mine)P.sid=k.id;hist.P=[[],[]];LS.set('draft',{c:enc(P),n:P.name});location.hash='planner'}}else if(d.del){if(arm!==d.del){arm=d.del;b.textContent='Delete for good?';return}if(shared.some(x=>x.id===d.del)){b.disabled=true;site.del(d.del).then(()=>{if(P.sid===d.del)delete P.sid;return site.list()}).catch(()=>{b.disabled=false;b.textContent='That didn\u2019t work. Try again'});return}const{[d.del]:_,...r}=saved;saved=r;LS.set('saved',saved);put('build-'+d.del,null);cards()}};
+$('nob').hidden=!!S.length;$('bf').querySelector('[data-f^=Every]').hidden=$('bywrap').hidden=!site;$('cards').innerHTML=S.map(b=>{const m=b.c&&b.c.split('~');return`<article class="card"><div style="display:grid;gap:10px"><h3>${esc(b.n)}</h3>${b.g?`<div class="row">${b.g.map(g=>bubble(g)).join('')}</div>`:''}<p>${m?`${esc(m[1])}, ${esc(m[2])}. Level ${esc(m[3])}, ${m[4]?m[4].split('.').length:0} taken.<br><span class="dim">${b.site?b.by?'By '+esc(b.by):'Saved on the site':site?'Not on the site yet. Open it and press Save.':'Saved in this browser. Open it and copy the code to share it.'}</span>`:esc(b.d)}</p></div><div class="row">${m?`<button class="hot" data-open="${esc(b.id)}">${b.mine?'Open':'Open a copy'}</button>${b.mine?`<button data-del="${esc(b.id)}">Delete</button>`:''}`:`<button class="hot" data-titan>Open build</button>`}</div></article>`}).join('')}
+let arm='';$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('titan'in d){setPoint(point,true);location.hash='flame-titan'}else if(d.open){if(!N)return;const k=shared.find(b=>b.id===d.open),s=k||saved[d.open],x=dec(s.code);if(x){P=x;P.name=s.name;if(!k)P.id=d.open;else if(k.mine)P.sid=k.id;hist.P=[[],[]];LS.set('draft',{c:enc(P),n:P.name});location.hash='planner'}}else if(d.del){if(arm!==d.del){arm=d.del;b.textContent='Delete for good?';return}if(shared.some(x=>x.id===d.del)){b.disabled=true;site.del(d.del).then(()=>{if(P.sid===d.del)delete P.sid;return site.list()}).catch(()=>{b.disabled=false;b.textContent='That didn\u2019t work. Try again'});return}const{[d.del]:_,...r}=saved;saved=r;LS.set('saved',saved);put('build-'+d.del,null);cards()}};
 $('classes').onclick=e=>{const b=e.target.closest('button');if(!b)return;P=blank(b.dataset.c,b.dataset.a);hist.P=[[],[]];LS.set('draft',{c:enc(P),n:''});location.hash='planner'};
 
 /* planner */
@@ -432,7 +429,7 @@ if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===GATE
 if(LS.get('gate')===GATE&&(!cfg.url||LS.get('pw')))enter();
 
 /* boot */
-const pos=LS.get('pos');if(pos){variant=VARS[pos.variant]?pos.variant:'balanced';point=+pos.point||0;stage=STAGES[pos.stage]?pos.stage:stageOf(point)}
+const pos=LS.get('pos');if(pos){point=+pos.point||0;stage=STAGES[pos.stage]?pos.stage:stageOf(point)}
 cards();guide();go();
 (async()=>{try{const r=await fetch('tree.json');if(!r.ok)throw 0;const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('load').textContent='Loading the passive tree, '+Math.round(got/1024)+' KB'}
 const D=JSON.parse(await new Blob(ch).text());N=new Map;for(const x of D){if(x.k==='classes')CL=x.v;else if(x.k==='n')N.set(x.id,x);else EDGE.push(...x.v)}
@@ -441,7 +438,7 @@ for(const[i,n]of N)if(!ADJ.has(i)&&n.t!=='c')N.delete(i);PLAN.plan.forEach((x,i)
 $('classes').innerHTML=CL.map(c=>`<div><h3>${c.name}</h3>${c.asc.map(a=>`<button data-c="${c.name}" data-a="${esc(a[0])}">${esc(a[0])}</button>`).join('')}</div>`).join('');
 const dr=LS.get('draft'),d=dr&&dec(dr.c);if(d){P=d;P.name=dr.n||''}
 setPoint(point,true);mini();go();
-const im=new Image;im.onload=()=>{const mk=dim=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.beginPath();for(let y=24;y<im.height;y+=48)for(let x=24;x<im.width;x+=48){g.moveTo(x+24,y);g.arc(x,y,24,0,7)}g.fill();g.globalCompositeOperation='source-in';g.drawImage(im,0,0);if(dim){g.globalCompositeOperation='source-atop';g.fillStyle='#120b0ca6';g.fillRect(0,0,c.width,c.height)}return c};atlas=mk(false);atlasDim=mk(true);draw()};im.src='passives.webp';
+const im=new Image;im.onload=()=>{const mk=dim=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.beginPath();for(let y=24;y<im.height;y+=48)for(let x=24;x<im.width;x+=48){g.moveTo(x+24,y);g.arc(x,y,24,0,7)}g.fill();g.globalCompositeOperation='source-in';g.drawImage(im,0,0);if(dim){g.globalCompositeOperation='source-atop';g.fillStyle='#0e0716a6';g.fillRect(0,0,c.width,c.height)}return c};atlas=mk(false);atlasDim=mk(true);draw()};im.src='passives.webp';
 document.fonts?.ready.then(draw)}catch(e){console.error(e);const l=$('load');if(l)l.textContent='The passive tree didn\u2019t load. Reload the page to try again.'}})();
 sync()}
 </script></body></html>
