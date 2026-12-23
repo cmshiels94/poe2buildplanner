@@ -120,5 +120,8 @@ for i,(f,l) in enumerate(gl): gt.paste(layer(f,l).resize((64,64)),(64*i,0))
 gt.save(O+'gems.webp',quality=85)
 p=dict(plan=plan,gems=gems,nskill=len(gl))
 html=open(ROOT+'/src/page.html',encoding='utf-8').read()
+html=html.replace('/*GEAR*/',open(ROOT+'/src/gear.js',encoding='utf-8').read())
 open(O+'index.html','w',encoding='utf-8').write(html.replace('/*PLAN*/',json.dumps(p,separators=(',',':'),ensure_ascii=False).replace('<','\\u003c')))
+import gear
+gear.build(O+'gear.json')
 print('Built site/')

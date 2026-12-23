@@ -14,4 +14,12 @@ for f in act_str sup_str sup_dex sup_int other; do get "Data/Skills/$f.lua"; don
 for f in 64_64 128_128 172_172 176_176; do get "TreeData/1_0/skills_${f}_BC1.dds.zst"; done
 get Data/Skills/gem-icons_64_64_BC1.dds.zst
 get Data/Skills/gem-icons_108_108_RGBA.dds.zst
+mkdir -p data/items/bases data/items/uniques
+item() { echo "  $1"; curl -sfL --retry 3 -o "data/items/$2" "$BASE/$1"; }
+for f in amulet belt body boots bow crossbow dagger flask focus gloves helmet mace quiver ring sceptre shield spear staff sword talisman traptool wand; do
+  item "Data/Bases/$f.lua" "bases/$f.lua"
+  case $f in traptool) ;; *) item "Data/Uniques/$f.lua" "uniques/$f.lua" ;; esac
+done
+item Data/ModItem.lua ModItem.lua
+item Data/ModRunes.lua ModRunes.lua
 node scripts/unpack-dds.mjs data/dds data/*.dds.zst
