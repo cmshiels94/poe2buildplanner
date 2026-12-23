@@ -16,7 +16,7 @@ cd site
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000. Until you set up shared builds, saved builds stay in that browser. Use **Copy code** to move one.
+Then open http://localhost:8000. Saved builds stay in that browser. To share one, press **Copy code** in the planner and send it. Your friend pastes it under **Load code** and presses **Save**.
 
 ## Host it
 
@@ -38,9 +38,9 @@ If shared builds are set up, change the password there too. In the Supabase SQL 
 update planner.settings set password_hash = extensions.crypt('NEW-PASSWORD', extensions.gen_salt('bf', 8));
 ```
 
-## Shared builds
+## Shared builds (optional, not in use)
 
-Builds stay on the site for everyone once it has a free [Supabase](https://supabase.com/) database:
+Builds are shared by code for now. To keep them on the site for everyone instead, give it a free [Supabase](https://supabase.com/) database:
 
 1. Create a Supabase project.
 2. Open its SQL editor and paste in `supabase/setup.sql`. Change `CHANGE-ME` to the site password in capitals, then run it. Don't commit the password.
@@ -56,7 +56,7 @@ Anyone with the password can see and add builds. Only the browser that saved a b
 | `src/page.html` | The page: layout, styles, stage text and planner code. Edit this, not `site/index.html` |
 | `src/gear.js` | The gear rules: which bases and stats suit each type of build |
 | `src/gear-uniques.json` | Which uniques suit which builds, and until what level |
-| `site/config.js` | Where shared builds are kept |
+| `site/config.js` | Where shared builds would be kept. Blank means each visitor's own browser |
 | `supabase/setup.sql` | Sets up the shared builds database |
 | `scripts/gear.py` | Builds `site/gear.json` from the item data |
 | `tests/gear.test.cjs` | Checks every gear pick against the item data. Run `node tests/gear.test.cjs` |
