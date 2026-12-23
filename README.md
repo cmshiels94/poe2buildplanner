@@ -18,6 +18,10 @@ python -m http.server 8000
 
 Then open http://localhost:8000. Until you set up shared builds, saved builds stay in that browser. Use **Copy code** to move one.
 
+## Host it
+
+Every push to `main` publishes `site/` to https://cmshiels94.github.io/poe2buildplanner/. This needs **Settings > Pages > Source** set to **GitHub Actions** once.
+
 ## Password
 
 The page asks for a password on the first visit and remembers it in that browser. Capitals don't matter. It keeps casual visitors out, but it is not real security: anyone who can read these files can get around it.
