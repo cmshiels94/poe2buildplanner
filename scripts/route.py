@@ -36,6 +36,8 @@ def run(order,show=True):
     for x in r: al.add(x);seq.append(x)
     if show: print(len(seq),'+%d'%len(r),t,'|',' ; '.join(W(n[x])['name']+(':'+','.join(W(n[x])['stats']) if not n[x].get('isAttribute') else '') for x in r)[:420])
   return seq
-# Notables in the order the plan takes them. A number is a node id, for names that occur twice.
-ORDER="Brutal,Smash,Sturdy Metal,Relentless,48006,Singular Purpose,Shockwaves,Burning Strikes,Aftershocks,Crushing Verdict,Behemoth,Overheating Blow,Prism Guard,Impact Force,Skullcrusher,Flip the Script,Split the Earth,Unbending,Polished Iron,Made to Last,Perfect Opportunity,Breaking Blows,Impact Area,Clawed Hammer,Groundbreaking,Heavy Armour,Honourless,Shattering Blow,Guided Hand,Channelled Heritage,Burn Away,Giants Bellow,Bolstering Yell".split(',')
+# The first 40 points, one node at a time, as taken on the level 33 character the plan follows.
+FIRST="3936,13397,1207,38323,5710,58528,45363,6529,32416,27726,7721,54232,44659,36629,16725,34210,64939,30123,26092,52392,6923,1087,54811,57703,19674,41493,50253,16845,52298,4527,59945,23307,59886,4442,62034,26532,46023,26324,27950,38646".split(',')
+# Then notables in the order the plan takes them.
+ORDER=FIRST+"Beef,Behemoth,Flip the Script,Unbending,Shattering Blow,Chillproof,Overheating Blow,Burning Strikes,Impact Force,Skullcrusher,Made to Last,Titan's Determination,Perfect Opportunity,Crushing Verdict,Split the Earth,Clawed Hammer,Breaking Blows,Impact Area,Blade Catcher,Heavy Armour,Guided Hand,Giants Bellow,Honourless,Burn Away,Channelled Heritage".split(',')
 if __name__=='__main__': run(ORDER)

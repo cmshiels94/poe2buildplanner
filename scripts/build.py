@@ -93,7 +93,7 @@ at=Image.new('RGB',(W*S,math.ceil(len(order)/W)*S))
 for i,(f,l) in enumerate(order): at.paste(layer(f,l).resize((S,S),Image.LANCZOS),(i%W*S,i//W*S))
 at.save(O+'passives.webp',quality=82);print('icons',len(order),at.size)
 # plan
-seq=R.run(R.ORDER,False);at_={26:'D',35:'I',43:'I',48:'I'}
+seq=R.run(R.ORDER,False);at_={28:'I',30:'D',60:'I',61:'I'}
 plan=[[int(k),(at_.get(i+1,'S') if n[k].get('isAttribute') else '')] for i,k in enumerate(seq)]
 for i in at_: assert n[seq[i-1]].get('isAttribute'),i
 print(len(plan))
